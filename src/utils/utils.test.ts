@@ -67,6 +67,12 @@ describe("getRemainingOptions", () => {
     board[1] = { ...board[1], value: undefined };
     expect(getRemainingOptions(board)).toEqual([board[1].correctValue]);
   });
+
+  it("keeps digits that are not on the board yet", () => {
+    const withoutTwos = getBoard(solution.replace(/2/g, "-"), solution);
+    expect(getRemainingOptions(withoutTwos)).toEqual([2]);
+    expect(getRemainingOptions(getBoard(puzzle, solution))).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  });
 });
 
 describe("getMatchingCells", () => {
