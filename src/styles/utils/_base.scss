@@ -96,3 +96,15 @@ a {
     --c-ui-bg-l: 100;
   }
 }
+
+// Desktop: the game is a 9:16 card. Size it from the window height too, so the whole card
+// (header through number pad) fits on screen instead of running off the bottom.
+@media (min-width: 701px) {
+  body {
+    height: 100dvh;
+  }
+
+  #root {
+    width: min(100%, 700px, calc((100dvh - 4em) * 9 / 16));
+  }
+}

@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { cellButton, getBoard, getGameState, numberButton, startNewGame } from "./helpers";
+import { expectModalOnTop } from "./modal-layering";
 
 interface Cage {
   cells: number[];
@@ -38,6 +39,14 @@ test.describe("killer sudoku", () => {
       await page.keyboard.press(String(cell.correctValue));
     }
     await expect(page.getByRole("heading", { name: "You Win!" })).toBeVisible();
+    await expectModalOnTop(page);
+  });
+
+  test("the pause screen sits above the cages", async ({ page }) => {
+    await startNewGame(page, "Expert", "Killer");
+    await page.locator(".game-info__pause-button").click();
+    await expect(page.getByRole("heading", { name: "Game is paused" })).toBeVisible();
+    await expectModalOnTop(page);
   });
 
   test("a wrong number in Killer counts as a mistake", async ({ page }) => {
