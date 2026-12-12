@@ -1,4 +1,4 @@
-import { act, render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactNode } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
@@ -26,7 +26,7 @@ describe("App", () => {
     const modal = document.getElementById("modal") as HTMLElement;
     expect(within(modal).getByRole("heading", { name: "New Game" })).toBeInTheDocument();
     act(() => within(modal).getByRole("button", { name: "Medium" }).click());
-    expect(window.location.pathname).toBe("/game");
+    await waitFor(() => expect(window.location.pathname).toBe("/game"));
     expect(await screen.findByText("Difficulty: Medium")).toBeInTheDocument();
     expect(document.querySelectorAll(".board__cells .cell")).toHaveLength(81);
   });

@@ -21,6 +21,22 @@ test.describe("navigation", () => {
     await expect(page.getByRole("heading", { name: "New Game" })).toBeHidden();
   });
 
+  for (const difficulty of ["Easy", "Medium", "Hard", "Expert"]) {
+    test(`${difficulty} starts a game with a valid puzzle`, async ({ page }) => {
+      await page.goto("/");
+      await page.getByRole("button", { name: "New Game" }).click();
+      await page.getByRole("button", { name: difficulty, exact: true }).click();
+      await expect(page).toHaveURL(/\/game$/, { timeout: 15_000 });
+      await expect(page.locator(".game-info__difficulty")).toHaveText(`Difficulty: ${difficulty}`);
+      const givens = await page.evaluate(() => {
+        const { board } = JSON.parse(localStorage.getItem("current_game_state") ?? "{}").state;
+        return Object.values(board as Record<string, { isGiven: boolean }>).filter((c) => c.isGiven)
+          .length;
+      });
+      expect(givens).toBeGreaterThanOrEqual(17);
+    });
+  }
+
   test("daily challenges page renders the calendar", async ({ page }) => {
     await page.goto("/daily-challenges");
     await expect(page.locator(".daily-challenges__calendar")).toBeVisible();

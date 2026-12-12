@@ -4,8 +4,11 @@ import useGameStore, { EDifficulty, EGameResult, HINTS_ALLOWED } from "@/store";
 import { getFixturePuzzle } from "@/test/fixtures";
 import type { IPuzzleCell } from "@/utils/getBoard";
 
-vi.mock("sudoku-gen", () => ({
-  getSudoku: (difficulty: string) => ({ ...getFixturePuzzle(), difficulty }),
+vi.mock("@/lib/puzzles", () => ({
+  generatePuzzle: async ({ difficulty }: { difficulty: string }) => ({
+    ...getFixturePuzzle(),
+    difficulty,
+  }),
 }));
 
 const state = () => useGameStore.getState();
@@ -21,9 +24,9 @@ function enter(cell: IPuzzleCell, value: number) {
 }
 
 describe("game store", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     state().resetGame();
-    state().createBoard({ difficulty: EDifficulty.easy });
+    await state().createBoard({ difficulty: EDifficulty.easy });
   });
 
   it("creates a board and selects the first empty cell", () => {

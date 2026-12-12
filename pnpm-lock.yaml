@@ -209,9 +209,9 @@ importers:
       react-router:
         specifier: ^8.5.4
         version: 8.5.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      sudoku-gen:
-        specifier: ^1.0.3
-        version: 1.0.3
+      sudoku-core:
+        specifier: ^4.1.1
+        version: 4.1.1
       use-elapsed-time:
         specifier: ^3.0.4
         version: 3.0.4(react@19.3.1)
@@ -1137,8 +1137,9 @@ packages:
     resolution: {integrity: sha512-laJTa3Jb+VQpaC6DseHhF7dXVqHTfJPCRDaEbid/drOhgitgYku/letMUqOXFoWV0zIIUbjpdH2t+tYj4bQMRQ==}
     engines: {node: '>=8'}
 
-  sudoku-gen@1.0.3:
-    resolution: {integrity: sha512-eYRVf4MPEk9DSyA6H0/F1Jc3xH+EY5SiSL6LYom2JcTDTEIJ9Nt8KShbClHlnJgqrUC4vH9syGCFp3R+7xG/mg==}
+  sudoku-core@4.1.1:
+    resolution: {integrity: sha512-gOBaqLfIJiWjK96SXpbpy7Z4oCopdLmzLRy34b8yC+/D3UpGCquBxiFFSxadWvwtBU9s3y4iKKzO25H9KvJgog==}
+    engines: {node: '>=20'}
 
   tabbable@6.5.3:
     resolution: {integrity: sha512-j4SIctxVKG30ZFqT+NETm1f6NS5fiE6WGCXvwvwnUTKB1GptoRzY1oHbBroG2B7aAalbCOVwXZouUXqgbwnEAQ==}
@@ -1956,7 +1957,7 @@ snapshots:
     dependencies:
       min-indent: 1.0.1
 
-  sudoku-gen@1.0.3: {}
+  sudoku-core@4.1.1: {}
 
   tabbable@6.5.3: {}
 
