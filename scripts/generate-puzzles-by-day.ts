@@ -1,28 +1,19 @@
+// Regenerates src/constants/puzzlesByDay.json: one daily challenge per day of the year.
+// Each entry is "<difficulty index><81-char puzzle, 0 for empty><81-char solution>".
+// Note: running this replaces every daily puzzle, including ones players have already started.
 import { writeFileSync } from "node:fs";
-import { getSudoku } from "sudoku-gen";
+import { generateClassic, type TDifficultyName } from "../src/lib/puzzles/classic.ts";
 
-const DAYS_IN_YEAR = 365;
+const DAYS_IN_YEAR = 366;
+const DIFFICULTIES: TDifficultyName[] = ["easy", "medium", "hard", "expert"];
 
-function generatePuzzlesByDate() {
-  const puzzles: Record<string, string> = {};
+const puzzles: Record<string, string> = {};
 
-  Array.from(Array(DAYS_IN_YEAR)).forEach((_, index) => {
-    const difficulties = ["easy", "medium", "hard", "expert"] as const;
-    const randomDifficulty = difficulties[Math.floor(Math.random() * difficulties.length)];
-
-    const { puzzle, solution, difficulty } = getSudoku(randomDifficulty);
-
-    // prettier-ignore
-    puzzles[index + 1] =
-      `${difficulties.indexOf(difficulty)}${puzzle.replace(/-/g, "0")}${solution}`;
-  });
-
-  try {
-    writeFileSync("src/constants/puzzlesByDay.json", JSON.stringify(puzzles), { flag: "w+" });
-    console.log(puzzles);
-  } catch (error) {
-    console.log(error);
-  }
+for (let day = 1; day <= DAYS_IN_YEAR; day++) {
+  const difficulty = DIFFICULTIES[Math.floor(Math.random() * DIFFICULTIES.length)];
+  const { puzzle, solution } = generateClassic(difficulty, day);
+  puzzles[day] = `${DIFFICULTIES.indexOf(difficulty)}${puzzle.replace(/-/g, "0")}${solution}`;
 }
 
-generatePuzzlesByDate();
+writeFileSync("src/constants/puzzlesByDay.json", JSON.stringify(puzzles));
+console.log(`Wrote ${Object.keys(puzzles).length} daily puzzles.`);

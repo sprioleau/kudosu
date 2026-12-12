@@ -1,11 +1,11 @@
 import localforage from "localforage";
-import { getSudoku } from "sudoku-gen";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { EAction } from "@/components/ActionToolbar";
 import { STORAGE_KEYS, SUDOKU_PUZZLE_SIZE } from "@/constants";
 import puzzlesByDay from "@/constants/puzzlesByDay.json";
 import type { TExsistingGameState } from "@/hooks/usePersistGameData";
+import { generatePuzzle } from "@/lib/puzzles";
 import {
   checkGameIsWon,
   getBoard,
@@ -70,7 +70,7 @@ interface ICreateBoardFromDayIndexOptions {
 }
 
 interface IGlobalState extends IInitialState {
-  createBoard: ({ difficulty, onBoardCreated }: ICreateBoardOptions) => void;
+  createBoard: ({ difficulty, onBoardCreated }: ICreateBoardOptions) => Promise<void>;
   createBoardFromDayOfYear: ({
     dayOfYear,
     onBoardCreated,
@@ -109,10 +109,11 @@ const useGameStore = create<IGlobalState>()(
     (set) => ({
       ...initialState,
 
-      createBoard: ({ difficulty, onBoardCreated }) => {
-        const { puzzle, solution, difficulty: appliedDifficulty } = getSudoku(difficulty);
+      createBoard: async ({ difficulty, onBoardCreated }) => {
+        const generated = await generatePuzzle({ difficulty });
+        const { puzzle, solution, difficulty: appliedDifficulty } = generated;
         const board = getBoard(puzzle, solution);
-        const boardId = getBoardId({ puzzle, solution, difficulty: appliedDifficulty });
+        const boardId = getBoardId(generated);
         const remainingNumberOptions = getRemainingOptions(board);
         const firstEmptyCell = Object.values(board).find(({ isGiven }) => !isGiven);
 

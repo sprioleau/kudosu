@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BiTimeFive } from "react-icons/bi";
 import { useNavigate } from "react-router";
 import {
@@ -11,11 +11,17 @@ import {
   OptionsButton,
   WelcomeToolbar,
 } from "@/components";
-import useGameStore from "@/store";
+import { prefetchPuzzle } from "@/lib/puzzles";
+import useGameStore, { EDifficulty } from "@/store";
 import { formatTime, toTitleCase } from "@/utils";
 
 export default function Welcome() {
   const [shouldShowDifficultySelectModal, setShouldShowDifficultySelectModal] = useState(false);
+  // Build one puzzle per difficulty in the background so "New Game" starts instantly.
+  useEffect(() => {
+    for (const difficulty of Object.values(EDifficulty)) prefetchPuzzle({ difficulty });
+  }, []);
+
   const navigate = useNavigate();
   const elapsedTimeSeconds = useGameStore((s) => s.elapsedTimeSeconds);
   const result = useGameStore((s) => s.result);
