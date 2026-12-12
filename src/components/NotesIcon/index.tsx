@@ -1,5 +1,5 @@
-import useGameStore from "@/store";
 import { BsPencil, BsPencilFill } from "react-icons/bs";
+import useGameStore from "@/store";
 
 const NotesIcon = () => {
   const notesModeActive = useGameStore((s) => s.notesModeActive);

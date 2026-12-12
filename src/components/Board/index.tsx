@@ -1,11 +1,13 @@
-import useGameStore from "@/store";
-import { IPuzzleCell } from "@/utils/getBoard";
 import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import Cell from "../Cell";
+import { useNavigate } from "react-router";
 import { GameResultModal, Modal, PauseModal } from "@/components";
-import { usePersistGameData } from "@/hooks";
 import { SUDOKU_PUZZLE_SIZE } from "@/constants";
+import { usePersistGameData } from "@/hooks";
+import useGameStore from "@/store";
+import type { IPuzzleCell } from "@/utils/getBoard";
+import Cell from "../Cell";
+
+const GRID_REGIONS = Array.from({ length: SUDOKU_PUZZLE_SIZE }, (_, index) => index + 1);
 
 const Board = () => {
   const navigate = useNavigate();
@@ -16,13 +18,15 @@ const Board = () => {
 
   usePersistGameData();
 
+  // Only redirect when the game screen is opened without a board, not when it is cleared mid-game.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: intentionally runs on mount only
   useEffect(() => {
     if (!board) navigate("/");
   }, []);
 
   const handleNavigateToHome = () => navigate("/");
 
-  const shouldShowPauseModal = isPaused && !Boolean(result);
+  const shouldShowPauseModal = isPaused && !result;
   const shouldShowGameResultModal = isPaused && Boolean(result);
 
   if (!board) return null;
@@ -38,8 +42,11 @@ const Board = () => {
         ))}
       </ol>
       <ul className="board__grid">
-        {Array.from({ length: SUDOKU_PUZZLE_SIZE }).map(() => (
-          <li className="board__grid-cell" />
+        {GRID_REGIONS.map((region) => (
+          <li
+            key={region}
+            className="board__grid-cell"
+          />
         ))}
       </ul>
       <Modal

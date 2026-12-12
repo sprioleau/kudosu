@@ -12,6 +12,7 @@ export default function DailyChallengeCard() {
 
   return (
     <button
+      type="button"
       className="daily-challenge-card"
       onClick={onStartDailyChallenge}
     >

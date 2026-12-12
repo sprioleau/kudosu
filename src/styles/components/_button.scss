@@ -9,7 +9,9 @@ button,
   font-weight: 500;
   font-family: inherit;
   cursor: pointer;
-  transition: box-shadow 0.25s, transform 0.25s;
+  transition:
+    box-shadow 0.25s,
+    transform 0.25s;
   user-select: none;
   color: var(--c-text);
   background-color: var(--c-accent);
@@ -38,7 +40,8 @@ button,
   &:not(.cell__button):hover,
   &:not(.cell__button):focus {
     --border-width: 2px;
-    box-shadow: 0 0 0 var(--border-width) var(--c-ui-bg),
+    box-shadow:
+      0 0 0 var(--border-width) var(--c-ui-bg),
       0 0 0 calc(var(--border-width) * 2) hsla(var(--c-accent-hsl), var(--border-opacity));
   }
 

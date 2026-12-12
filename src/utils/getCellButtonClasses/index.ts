@@ -1,5 +1,5 @@
-import { IPuzzleCell } from "@/utils/getBoard";
 import { getIsTruthyEqual } from "@/utils";
+import type { IPuzzleCell } from "@/utils/getBoard";
 
 export default function getCellButtonClasses({
   cell,
@@ -13,8 +13,7 @@ export default function getCellButtonClasses({
   if (!selectedCell) return buttonClasses;
 
   const isSelected =
-    getIsTruthyEqual(cell.row, selectedCell.row) &&
-    getIsTruthyEqual(cell.col, selectedCell.col);
+    getIsTruthyEqual(cell.row, selectedCell.row) && getIsTruthyEqual(cell.col, selectedCell.col);
 
   if (isSelected) buttonClasses += " selected";
 

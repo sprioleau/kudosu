@@ -1,6 +1,6 @@
+import { useNavigate } from "react-router";
 import useGameStore, { EDifficulty } from "@/store";
 import { toTitleCase } from "@/utils";
-import { useNavigate } from "react-router-dom";
 
 export default function DifficultySelectModal() {
   const createBoard = useGameStore((s) => s.createBoard);
@@ -27,6 +27,7 @@ export default function DifficultySelectModal() {
               className="difficulty-select__buttons-list-item"
             >
               <button
+                type="button"
                 className="difficulty-select__button rounded-full"
                 onClick={() => handleDifficultySelect(difficulty)}
               >

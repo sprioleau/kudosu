@@ -1,5 +1,6 @@
-import { AiOutlineHome, AiOutlineCalendar, AiOutlineBarChart } from "react-icons/ai";
-import { NavLink } from "react-router-dom";
+import type { ReactElement } from "react";
+import { AiOutlineBarChart, AiOutlineCalendar, AiOutlineHome } from "react-icons/ai";
+import { NavLink } from "react-router";
 
 export enum EAction {
   Home = "Home",
@@ -9,7 +10,7 @@ export enum EAction {
 
 export interface IAction {
   label: EAction;
-  icon: JSX.Element;
+  icon: ReactElement;
   path: string;
 }
 

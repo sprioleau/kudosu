@@ -1,9 +1,10 @@
-import useGameStore from "@/store";
+import type { ReactElement } from "react";
+import { AiOutlineUndo } from "react-icons/ai";
 
 import { BsEraser } from "react-icons/bs";
-import { AiOutlineUndo } from "react-icons/ai";
-import NotesIcon from "../NotesIcon";
+import useGameStore from "@/store";
 import HintIcon from "../HintIcon";
+import NotesIcon from "../NotesIcon";
 
 export enum EAction {
   Undo = "Undo",
@@ -14,7 +15,7 @@ export enum EAction {
 
 export interface IAction {
   label: EAction;
-  icon: JSX.Element;
+  icon: ReactElement;
 }
 
 const availableActions: IAction[] = [
@@ -68,6 +69,7 @@ const ActionToolbar = () => {
               className="action-toolbar__option"
             >
               <button
+                type="button"
                 className="action-toolbar__button"
                 onClick={() => handleActionSelect(label)}
                 disabled={getIsDisabled(label)}

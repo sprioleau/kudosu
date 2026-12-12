@@ -1,5 +1,5 @@
-import useGameStore from "@/store";
 import { BsLightbulb } from "react-icons/bs";
+import useGameStore from "@/store";
 
 const HintIcon = () => {
   const hintsRemaining = useGameStore((s) => s.hintsRemaining);

@@ -1,5 +1,5 @@
-import { TDirection } from "@/store";
-import { IPuzzleCell } from "@/utils/getBoard";
+import type { TDirection } from "@/store";
+import type { IPuzzleCell } from "@/utils/getBoard";
 
 export default function handleSelectWithKeyboard(
   e: React.KeyboardEvent<HTMLButtonElement>,

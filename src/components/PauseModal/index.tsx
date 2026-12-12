@@ -11,6 +11,7 @@ export default function PauseModal() {
     <div className="pause-modal">
       <h3>Game is paused</h3>
       <button
+        type="button"
         className="pause-modal__resume-button"
         onClick={handleResume}
       >

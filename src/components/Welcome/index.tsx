@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { BiTimeFive } from "react-icons/bi";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import {
   DailyChallengeCard,
   DevelopmentButtons,
@@ -12,7 +13,6 @@ import {
 } from "@/components";
 import useGameStore from "@/store";
 import { formatTime, toTitleCase } from "@/utils";
-import { useState } from "react";
 
 export default function Welcome() {
   const [shouldShowDifficultySelectModal, setShouldShowDifficultySelectModal] = useState(false);
@@ -51,6 +51,7 @@ export default function Welcome() {
           <a
             href="https://github.com/sprioleau"
             target="_blank"
+            rel="noopener"
           >
             @sprioleau
           </a>
@@ -59,8 +60,10 @@ export default function Welcome() {
       <div className="welcome__buttons">
         {shouldShowContinueButton && (
           <button
+            type="button"
             className="welcome__button rounded-full"
             onClick={handleContinueGame}
+            // biome-ignore lint/a11y/noAutofocus: focuses the primary action when returning to an unfinished game
             autoFocus
           >
             Continue Game{" "}
@@ -71,6 +74,7 @@ export default function Welcome() {
           </button>
         )}
         <button
+          type="button"
           className="welcome__button ghost rounded-full"
           onClick={handleShowDifficultySelectModal}
         >

@@ -1,19 +1,19 @@
-import create from "zustand";
-import { persist } from "zustand/middleware";
+import localforage from "localforage";
 import { getSudoku } from "sudoku-gen";
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 import { EAction } from "@/components/ActionToolbar";
 import { STORAGE_KEYS, SUDOKU_PUZZLE_SIZE } from "@/constants";
-import {
-  getBoard,
-  checkGameIsWon,
-  getRemainingOptions,
-  getMatchingCells,
-  getBoardId,
-} from "@/utils";
-import { TBoard, IPuzzleCell } from "@/utils/getBoard";
 import puzzlesByDay from "@/constants/puzzlesByDay.json";
-import localforage from "localforage";
-import { TExsistingGameState } from "@/hooks/usePersistGameData";
+import type { TExsistingGameState } from "@/hooks/usePersistGameData";
+import {
+  checkGameIsWon,
+  getBoard,
+  getBoardId,
+  getMatchingCells,
+  getRemainingOptions,
+} from "@/utils";
+import type { IPuzzleCell, TBoard } from "@/utils/getBoard";
 
 export enum EDifficulty {
   easy = "easy",
@@ -104,8 +104,8 @@ const initialState: IInitialState = {
   lastSelectedCell: undefined,
 };
 
-const useGameStore = create(
-  persist<IGlobalState>(
+const useGameStore = create<IGlobalState>()(
+  persist(
     (set) => ({
       ...initialState,
 
@@ -131,9 +131,8 @@ const useGameStore = create(
       createBoardFromDayOfYear: async ({ dayOfYear, onBoardCreated }) => {
         const PUZZLE_START_INDEX = 1;
         const puzzleString: string = (puzzlesByDay as Record<string, string>)[String(dayOfYear)];
-        const existingGameState: TExsistingGameState | null = await localforage.getItem(
-          puzzleString,
-        );
+        const existingGameState: TExsistingGameState | null =
+          await localforage.getItem(puzzleString);
 
         if (existingGameState && !existingGameState.result) {
           set({ ...existingGameState });
@@ -144,10 +143,10 @@ const useGameStore = create(
         const puzzleDifficultyIndex = Number(puzzleString[0]);
         const difficulty = Object.values(EDifficulty)[puzzleDifficultyIndex];
         const puzzle = puzzleString
-          .slice(PUZZLE_START_INDEX, Math.pow(SUDOKU_PUZZLE_SIZE, 2) + PUZZLE_START_INDEX)
+          .slice(PUZZLE_START_INDEX, SUDOKU_PUZZLE_SIZE ** 2 + PUZZLE_START_INDEX)
           .replace(/0/g, "-");
 
-        const solution = puzzleString.slice(Math.pow(SUDOKU_PUZZLE_SIZE, 2) + PUZZLE_START_INDEX);
+        const solution = puzzleString.slice(SUDOKU_PUZZLE_SIZE ** 2 + PUZZLE_START_INDEX);
 
         const board = getBoard(puzzle, solution);
         const boardId = getBoardId({ puzzle, solution, difficulty });
@@ -177,7 +176,7 @@ const useGameStore = create(
         set((s) => {
           if (!s.board || !s.selectedCell) return s;
           if (s.selectedCell.isCorrect) return s;
-          if (Boolean(s.selectedCell.value) && s.selectedCell.isCorrect) return s;
+          if (s.selectedCell.value && s.selectedCell.isCorrect) return s;
           if (s.selectedCell.value === value) return s;
 
           const currentCell = s.board[s.selectedCell.key];
@@ -185,7 +184,7 @@ const useGameStore = create(
 
           if (currentCell.isGiven) return s;
 
-          let newCell: IPuzzleCell | undefined = undefined;
+          let newCell: IPuzzleCell | undefined;
 
           if (s.notesModeActive) {
             newCell = {
@@ -223,7 +222,7 @@ const useGameStore = create(
 
           const remainingNumberOptions = getRemainingOptions(newBoard);
 
-          let newMistakes: TNumberTuple = [mistakes, totalMistakes];
+          const newMistakes: TNumberTuple = [mistakes, totalMistakes];
           let newResult = checkGameIsWon(newBoard) ? EGameResult.Win : s.result;
 
           if (!s.notesModeActive && newCell.value !== currentCell.correctValue) {
@@ -281,7 +280,7 @@ const useGameStore = create(
 
           const key = s.selectedCell.key;
 
-          let nextCellInDirection = undefined;
+          let nextCellInDirection: IPuzzleCell | undefined;
           if (direction === "Up") nextCellInDirection = s.board[key - SUDOKU_PUZZLE_SIZE];
           if (direction === "Down") nextCellInDirection = s.board[key + SUDOKU_PUZZLE_SIZE];
           if (direction === "Left") nextCellInDirection = s.board[key - 1];

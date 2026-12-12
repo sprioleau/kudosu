@@ -1,3 +1,4 @@
+import { createRef, useCallback, useEffect } from "react";
 import useGameStore, { EGameResult } from "@/store";
 import {
   getCellButtonClasses,
@@ -5,8 +6,7 @@ import {
   getNumberOptions,
   handleSelectCellWithKeyboard,
 } from "@/utils";
-import { IPuzzleCell } from "@/utils/getBoard";
-import { useEffect, createRef, useCallback } from "react";
+import type { IPuzzleCell } from "@/utils/getBoard";
 
 export interface IProps {
   key: number;
@@ -34,7 +34,7 @@ const Cell = ({ cell }: IProps) => {
   const selectedRegion = selectedCell?.region;
   const selectedValue = selectedCell?.value;
 
-  const handleSelectCell = useCallback(() => selectCell(cell), [cell]);
+  const handleSelectCell = useCallback(() => selectCell(cell), [cell, selectCell]);
 
   const handleKeyDownSelectCell = useCallback(
     (e: React.KeyboardEvent<HTMLButtonElement>) => {
@@ -50,6 +50,7 @@ const Cell = ({ cell }: IProps) => {
   return (
     <li className="cell">
       <button
+        type="button"
         ref={cellRef}
         className={getCellButtonClasses({ cell, selectedCell })}
         data-row={row}
@@ -63,25 +64,22 @@ const Cell = ({ cell }: IProps) => {
         onClick={handleSelectCell}
         onKeyDown={handleKeyDownSelectCell}
       >
-        {shouldShowValue && (
-          <>
-            {shouldShowNotes ? (
-              <ol className="cell__notes">
-                {numberOptions.map((number: number) => (
-                  <div
-                    key={number}
-                    className="cell__note"
-                    data-is-visible={notes.includes(number)}
-                  >
-                    {number}
-                  </div>
-                ))}
-              </ol>
-            ) : (
-              <>{value}</>
-            )}
-          </>
-        )}
+        {shouldShowValue &&
+          (shouldShowNotes ? (
+            <ol className="cell__notes">
+              {numberOptions.map((number: number) => (
+                <div
+                  key={number}
+                  className="cell__note"
+                  data-is-visible={notes.includes(number)}
+                >
+                  {number}
+                </div>
+              ))}
+            </ol>
+          ) : (
+            value
+          ))}
       </button>
     </li>
   );

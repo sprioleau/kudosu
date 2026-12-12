@@ -1,4 +1,4 @@
-import { IGameStatistic } from "../Statistics";
+import type { IGameStatistic } from "../Statistics";
 
 interface IStatisticsList {
   title: string;

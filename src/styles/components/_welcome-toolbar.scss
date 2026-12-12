@@ -18,7 +18,9 @@
     gap: 0.125em;
     background-color: transparent;
     opacity: var(--opacity);
-    transition: color 0.3s ease-out, opacity 0.3s ease-out;
+    transition:
+      color 0.3s ease-out,
+      opacity 0.3s ease-out;
     font-size: 0.75em;
     padding: 0.5em 1em;
     border-radius: 100vmax;
@@ -48,11 +50,12 @@
       transform: scaleY(var(--scaleY));
       transition: transform 0.3s ease-out;
     }
-    
-    &:hover, &:focus {
+
+    &:hover,
+    &:focus {
       --border-opacity: 0;
       --opacity: 0.9;
-      
+
       &::after {
         --scaleY: 100%;
       }
