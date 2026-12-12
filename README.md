@@ -18,32 +18,41 @@ This is that game.
 
 ## 💿 Installation
 
-Clone this repo
+Requires Node.js 22.18 or newer and pnpm (via `corepack enable`).
 
 ```bash
 git clone https://github.com/sprioleau/kudosu.git
-```
-
-Install via pnpm
-
-```bash
+cd kudosu
 pnpm install
+pnpm dev
 ```
 
-Run developemnt server
+## 🧪 Scripts
 
-```bash
-pnpm run dev
-```
+| Command             | What it does                                            |
+| :------------------ | :------------------------------------------------------ |
+| `pnpm dev`          | Start the dev server on port 3000                       |
+| `pnpm build`        | Type-check with TypeScript 7 and build with Vite        |
+| `pnpm lint`         | Lint and check formatting with Biome                    |
+| `pnpm format`       | Apply Biome formatting and safe fixes                   |
+| `pnpm test`         | Run unit and component tests with Vitest                |
+| `pnpm test:e2e`     | Build, serve and run the Playwright end-to-end suite    |
+
+Run `pnpm exec playwright install chromium` once before the first end-to-end run.
 
 ## 🛠 Built With
 
-| Technology    | Used For      |
-| :------------ | :------------ |
-| TypeScript    | -             |
-| React         | Interactivity |
-| Vite          | Build tool    |
-| Netlify       | Hosting       |
+| Technology    | Used For                  |
+| :------------ | :------------------------ |
+| TypeScript 7  | Type checking             |
+| React 19      | Interactivity             |
+| React Router  | Routing                   |
+| Zustand       | Game state                |
+| Vite          | Build tool                |
+| Biome         | Linting and formatting    |
+| Vitest        | Unit and component tests  |
+| Playwright    | End-to-end tests          |
+| Netlify       | Hosting                   |
 
 ## 👨🏾‍💻 Author
 

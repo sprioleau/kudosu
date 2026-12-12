@@ -1,11 +1,11 @@
+import localforage from "localforage";
 import { isMobileDevice, STORAGE_KEYS } from "@/constants";
 import useGameStore from "@/store";
-import localforage from "localforage";
 
 export default function ClearPersistedStateButton() {
-  if (process.env.NODE_ENV !== "development" || isMobileDevice) return null;
-
   const resetGame = useGameStore((s) => s.resetGame);
+
+  if (process.env.NODE_ENV !== "development" || isMobileDevice) return null;
 
   const handleClearPersistedState = async () => {
     await localforage.clear();
@@ -14,5 +14,12 @@ export default function ClearPersistedStateButton() {
     window.location.pathname = "/";
   };
 
-  return <button onClick={handleClearPersistedState}>Clear Persisted State</button>;
+  return (
+    <button
+      type="button"
+      onClick={handleClearPersistedState}
+    >
+      Clear Persisted State
+    </button>
+  );
 }

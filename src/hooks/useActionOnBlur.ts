@@ -10,6 +10,7 @@ export default function useActionOnBlur({
 }) {
   const [tabHasFocus, setTabHasFocus] = useState(true);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: callers pass inline callbacks; subscribe once
   useEffect(() => {
     const handleFocus = () => {
       setTabHasFocus(true);

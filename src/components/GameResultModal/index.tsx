@@ -1,7 +1,7 @@
+import { useNavigate } from "react-router";
+import { useDailyChallenge } from "@/hooks";
 import useGameStore from "@/store";
 import { formatTime } from "@/utils";
-import { useNavigate } from "react-router-dom";
-import { useDailyChallenge } from "@/hooks";
 
 export default function GameResultModal() {
   const result = useGameStore((s) => s.result);
@@ -36,6 +36,7 @@ export default function GameResultModal() {
       <h2 className="game-result__message">You {result}!</h2>
       <p className="game-result__time">Time: {formatTime(elapsedTimeSeconds)}</p>
       <button
+        type="button"
         className="game-result__button"
         onClick={handleCloseModal}
       >
@@ -43,4 +44,4 @@ export default function GameResultModal() {
       </button>
     </div>
   );
-};
+}

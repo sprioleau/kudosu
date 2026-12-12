@@ -24,7 +24,7 @@
     overflow-y: scroll;
     position: relative;
 
-    &::before, 
+    &::before,
     &::after {
       content: "";
       position: absolute;
@@ -37,7 +37,7 @@
       top: 43px;
       background: linear-gradient(to top, hsla(0, 0%, 11%, 0), hsla(0, 0%, 11%, 1));
     }
-    
+
     &::after {
       bottom: 0;
       background: linear-gradient(to bottom, hsla(0, 0%, 11%, 0), hsla(0, 0%, 11%, 1));
@@ -50,7 +50,6 @@
     gap: 2em;
     padding: 0.25em;
     padding-right: 1em;
-    overflow-x: auto;
     width: 100%;
     height: var(--game-types-height);
     top: var(--header-height);
@@ -67,7 +66,7 @@
       background: linear-gradient(to right, hsla(0, 0%, 11%, 0), hsla(0, 0%, 11%, 1));
     }
   }
-  
+
   &__game-type-button {
     --scaleY: 0;
     font-weight: 500;

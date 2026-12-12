@@ -1,6 +1,6 @@
-import { useEffect } from "react";
-import useGameStore, { IInitialState } from "@/store";
 import localforage from "localforage";
+import { useEffect } from "react";
+import useGameStore, { type IInitialState } from "@/store";
 
 export type TExsistingGameState = Pick<
   IInitialState,
@@ -15,7 +15,6 @@ export type TExsistingGameState = Pick<
 >;
 
 export default function usePersistGameData() {
-  const board = useGameStore((s) => s.board);
   const boardId = useGameStore((s) => s.boardId);
 
   useEffect(() => {
@@ -46,5 +45,5 @@ export default function usePersistGameData() {
     );
 
     return () => unsubscribe();
-  }, [board]);
+  }, [boardId]);
 }

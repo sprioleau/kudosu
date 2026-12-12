@@ -22,6 +22,7 @@ const NumberSelect = () => {
             data-is-visible={remainingNumberOptions.includes(number)}
           >
             <button
+              type="button"
               className="number-select__button"
               onClick={() => handleNumberSelect(number)}
             >

@@ -109,6 +109,7 @@ export default function HowToPlay() {
           <img
             className="how-to-play__image"
             src={pages[currentPageIndex].imageSrc}
+            alt=""
           />
           <div className="how-to-play__content">{pages[currentPageIndex].content}</div>
         </main>

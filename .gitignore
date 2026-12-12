@@ -23,3 +23,8 @@ todos.md
 *.njsproj
 *.sln
 *.sw?
+
+# Test output
+test-results
+playwright-report
+blob-report

@@ -1,25 +1,25 @@
 import "@/styles/styles.scss";
-import {
-  Welcome,
-  Game,
-  DailyChallenges,
-  Statistics,
-  OptionsMenu,
-  HowToPlay,
-  AboutGame,
-  SettingsMenu,
-} from "@/components";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import useGameStore from "@/store";
-import { useActionOnBlur } from "./hooks";
-import { useEffect } from "react";
-import { EAction } from "./components/ActionToolbar";
 import dayjs from "dayjs";
 import advancedFormat from "dayjs/plugin/advancedFormat";
 import dayOfYear from "dayjs/plugin/dayOfYear";
 import duration from "dayjs/plugin/duration";
-import { isMobileDevice, STORAGE_KEYS } from "@/constants";
 import localforage from "localforage";
+import { useEffect } from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import {
+  AboutGame,
+  DailyChallenges,
+  Game,
+  HowToPlay,
+  OptionsMenu,
+  SettingsMenu,
+  Statistics,
+  Welcome,
+} from "@/components";
+import { isMobileDevice, STORAGE_KEYS } from "@/constants";
+import useGameStore from "@/store";
+import { EAction } from "./components/ActionToolbar";
+import { useActionOnBlur } from "./hooks";
 
 dayjs.extend(advancedFormat);
 dayjs.extend(dayOfYear);
@@ -54,7 +54,7 @@ function App() {
 
     window.addEventListener("keydown", handleSelectFirstCell);
     return () => window.removeEventListener("keydown", handleSelectFirstCell);
-  }, [board, selectedCell, selectCell]);
+  }, [board, selectedCell, selectCell, isPaused]);
 
   useEffect(() => {
     const handleShortcut = (e: KeyboardEvent) => {
@@ -62,7 +62,7 @@ function App() {
 
       if (e.key === "p") pauseGame();
 
-      let action = undefined;
+      let action: EAction | undefined;
       if (e.key === "u") action = EAction.Undo;
       if (e.key === "e") action = EAction.Erase;
       if (e.key === "n") action = EAction.Notes;

@@ -1,10 +1,10 @@
+import { useLocation } from "react-router";
 import { ClearPersistedStateButton, SolvePuzzleButton } from "@/components";
-import { useLocation } from "react-router-dom";
 
 export default function DevelopmentButtons() {
-  if (process.env.NODE_ENV !== "development") return null;
-
   const { pathname } = useLocation();
+
+  if (process.env.NODE_ENV !== "development") return null;
 
   const shouldShowSolvePuzzleButton = pathname === "/game";
 

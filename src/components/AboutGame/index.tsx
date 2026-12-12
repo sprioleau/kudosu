@@ -1,8 +1,6 @@
 import { BackButton, Layout, Logo, WelcomeToolbar } from "@/components";
 
-type Props = {};
-
-export default function AboutGame({}: Props) {
+export default function AboutGame() {
   return (
     <Layout
       headerContent={{

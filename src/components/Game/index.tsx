@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { Link } from "react-router";
 import {
   ActionToolbar,
   Board,
@@ -10,8 +12,6 @@ import {
 } from "@/components";
 import useGameStore, { EGameResult } from "@/store";
 import { showConfetti } from "@/utils";
-import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import BackButton from "../BackButton/index";
 
 export default function Game() {
@@ -20,7 +20,7 @@ export default function Game() {
   useEffect(() => {
     if (!result) return;
     if (result === EGameResult.Win) showConfetti();
-  }, [result, showConfetti]);
+  }, [result]);
 
   return (
     <Layout

@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
-import { MdOutlineGridOn } from "react-icons/md";
-import { RiTimerLine, RiTimerFlashLine } from "react-icons/ri";
-import { TbAward, TbCrown } from "react-icons/tb";
-import { BiTrophy } from "react-icons/bi";
-import { StatisticsList, WelcomeToolbar, Layout, BackButton } from "@/components";
-import { FiAward } from "react-icons/fi";
 import dayjs from "dayjs";
+import { useEffect, useState } from "react";
+import { BiTrophy } from "react-icons/bi";
+import { FiAward } from "react-icons/fi";
+import { MdOutlineGridOn } from "react-icons/md";
+import { RiTimerFlashLine, RiTimerLine } from "react-icons/ri";
+import { TbAward, TbCrown } from "react-icons/tb";
+import { BackButton, Layout, StatisticsList, WelcomeToolbar } from "@/components";
 import { getGamesPlayed } from "@/utils";
 
 const gameTypes = ["Easy", "Medium", "Hard", "Expert", "Daily Challenges"];
@@ -114,6 +114,7 @@ export default function Statistics() {
         {gameTypes.map((label) => (
           <li key={label}>
             <button
+              type="button"
               className={getGameTypeLabelClasses(label)}
               onClick={() => handleUpdateGameType(label)}
             >

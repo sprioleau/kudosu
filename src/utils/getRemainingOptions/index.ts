@@ -1,5 +1,5 @@
-import { TRemainingOptions } from "@/store";
-import { TBoard, IPuzzleCell } from "../getBoard";
+import type { TRemainingOptions } from "@/store";
+import type { IPuzzleCell, TBoard } from "../getBoard";
 
 const getRemainingOptions = (board: TBoard): TRemainingOptions => {
   const result = Object.values(board).reduce(

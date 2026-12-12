@@ -1,9 +1,7 @@
 import BackButton from "../BackButton";
 import Layout from "../Layout";
 
-type Props = {};
-
-export default function SettingsMenu({}: Props) {
+export default function SettingsMenu() {
   return (
     <Layout
       headerContent={{

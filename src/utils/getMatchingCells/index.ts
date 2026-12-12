@@ -1,4 +1,4 @@
-import { IPuzzleCell, TBoard } from "@/utils/getBoard";
+import type { IPuzzleCell, TBoard } from "@/utils/getBoard";
 
 const getMatchingCells = (
   cellToMatch: IPuzzleCell,

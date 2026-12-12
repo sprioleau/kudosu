@@ -6,5 +6,12 @@ export default function SolvePuzzleButton() {
 
   if (isMobileDevice) return null;
 
-  return <button onClick={solvePuzzle}>Solve Puzzle</button>;
+  return (
+    <button
+      type="button"
+      onClick={solvePuzzle}
+    >
+      Solve Puzzle
+    </button>
+  );
 }

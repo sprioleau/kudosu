@@ -1,8 +1,7 @@
 import dayjs from "dayjs";
-import { RiArrowLeftSLine, RiArrowRightSLine } from "react-icons/ri";
-import { DailyChallengesDateButton, IconButton } from "@/components";
 import { useCallback } from "react";
-import { TProgressMap } from "@/utils/getGameProgressByDayOfYear";
+import { DailyChallengesDateButton } from "@/components";
+import type { TProgressMap } from "@/utils/getGameProgressByDayOfYear";
 
 interface IProps {
   selectedDate: dayjs.Dayjs;
@@ -21,15 +20,21 @@ export default function DailyChallengesCalendar({
   const firstDayOfMonthIndex = selectedDate.startOf("month").format("d");
 
   // prettier-ignore
-  const handleDateSelect = useCallback((dayOfMonth: number) => {
-    return () => onDateSelect(dayOfMonth);
-  }, [onDateSelect]);
+  const handleDateSelect = useCallback(
+    (dayOfMonth: number) => {
+      return () => onDateSelect(dayOfMonth);
+    },
+    [onDateSelect],
+  );
 
   // prettier-ignore
-  const getShouldDisableDateButton = useCallback((dayOfMonth: number) => {
-    const date = dayjs(`${selectedDate.format("YYYY-MM")}-${dayOfMonth}`);
-    return date.isAfter(currentDate);
-  }, [currentDate, selectedDate]);
+  const getShouldDisableDateButton = useCallback(
+    (dayOfMonth: number) => {
+      const date = dayjs(`${selectedDate.format("YYYY-MM")}-${dayOfMonth}`);
+      return date.isAfter(currentDate);
+    },
+    [currentDate, selectedDate],
+  );
 
   return (
     <div className="daily-challenges-calendar">

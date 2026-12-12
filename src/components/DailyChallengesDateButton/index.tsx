@@ -29,12 +29,14 @@ export default function index({
 
   return (
     <button
+      type="button"
       disabled={disabled}
       onClick={handleDateSelect(dayOfMonth)}
       className={buttonClasses}
     >
       {isSolved ? (
         <svg
+          aria-hidden="true"
           className="daily-challenges-date-button__completed-icon"
           width="1em"
           viewBox="0 0 100 95.11"
@@ -46,6 +48,7 @@ export default function index({
       ) : (
         <>
           <svg
+            aria-hidden="true"
             className="daily-challenges-date-button__progress"
             width="1em"
             height="1em"

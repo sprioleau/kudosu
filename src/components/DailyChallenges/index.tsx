@@ -1,10 +1,9 @@
-import { BackButton, IconButton, Layout, WelcomeToolbar } from "@/components";
 import dayjs from "dayjs";
-import { DailyChallengesCalendar } from "@/components";
 import { useEffect, useState } from "react";
+import { RiArrowLeftLine, RiArrowRightLine } from "react-icons/ri";
+import { DailyChallengesCalendar, IconButton, Layout, WelcomeToolbar } from "@/components";
 import { useDailyChallenge } from "@/hooks";
 import { getGameProgressByDayOfYear } from "@/utils";
-import { RiArrowLeftLine, RiArrowRightLine } from "react-icons/ri";
 
 export default function DailyChallenges() {
   const [selectedDate, setSelectedDate] = useState(dayjs());
@@ -92,6 +91,7 @@ export default function DailyChallenges() {
         />
       </div>
       <button
+        type="button"
         className="daily-challenges__play-button rounded-full"
         onClick={onStartDailyChallenge}
       >

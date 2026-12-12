@@ -1,6 +1,6 @@
 import localforage from "localforage";
-import { IInitialState } from "@/store";
 import { MINIMUM_PROGRESS_PERCENTAGE, SUDOKU_PUZZLE_SIZE } from "@/constants";
+import type { IInitialState } from "@/store";
 
 export type TProgressMap = Record<number, number>;
 
@@ -8,7 +8,7 @@ export default async function getGameProgressByDayOfYear(callback: (data: TProgr
   const gameProgressByDayOfYearMap: TProgressMap = {};
 
   await localforage.iterate((gameState: IInitialState) => {
-    if (!gameState || !gameState.dailyChallengeData?.dayOfYear) return;
+    if (!gameState?.dailyChallengeData?.dayOfYear) return;
 
     const { dailyChallengeData, elapsedTimeSeconds, remainingNumberOptions, result } = gameState;
 

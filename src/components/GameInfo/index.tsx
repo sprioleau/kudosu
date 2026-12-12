@@ -1,9 +1,9 @@
+import { useEffect } from "react";
+import { AiOutlinePause } from "react-icons/ai";
+import { useNavigate } from "react-router";
+import { useElapsedTime } from "use-elapsed-time";
 import useGameStore from "@/store";
 import { formatTime, toTitleCase } from "@/utils";
-import { useEffect } from "react";
-import { useElapsedTime } from "use-elapsed-time";
-import { useNavigate } from "react-router-dom";
-import { AiOutlinePause } from "react-icons/ai";
 
 const GameInfo = () => {
   const navigate = useNavigate();
@@ -23,6 +23,7 @@ const GameInfo = () => {
     },
   });
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: keeps the original keydown listener registration order
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || isPaused) return;
@@ -35,6 +36,7 @@ const GameInfo = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isPaused]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: keeps the original keydown listener registration order
   useEffect(() => {
     const handleShortcut = (e: KeyboardEvent) => {
       if (!["b", "o"].includes(e.key)) return;
@@ -56,6 +58,7 @@ const GameInfo = () => {
       <span className="game-info__attempts">Mistakes: {`${mistakes}/${totalMistakes}`}</span>
       <span className="game-info__time">
         <button
+          type="button"
           className="game-info__pause-button"
           onClick={handlePause}
         >

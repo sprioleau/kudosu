@@ -1,16 +1,16 @@
 import localforage from "localforage";
-import { HINTS_ALLOWED, IInitialState } from "@/store";
+import { HINTS_ALLOWED, type IInitialState } from "@/store";
 
 export default async function getGamesPlayed() {
   let totalGames = 0;
   let gamesWon = 0;
   let winsWithNoMistakes = 0;
   let winsWithNoHints = 0;
-  let bestTimeInSeconds: number | undefined = undefined;
+  let bestTimeInSeconds: number | undefined;
   let totalTimeInGamesWonSeconds = 0;
 
   await localforage.iterate((gameState: IInitialState) => {
-    if (!gameState || !gameState.board) return;
+    if (!gameState?.board) return;
     const gameIsWon = gameState.result === "Win";
     const time = gameState.elapsedTimeSeconds;
 

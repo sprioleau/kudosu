@@ -1,8 +1,8 @@
-import { RiArrowRightSLine } from "react-icons/ri";
-import { IoSettingsOutline } from "react-icons/io5";
 import { BsUiChecksGrid } from "react-icons/bs";
+import { IoSettingsOutline } from "react-icons/io5";
 import { MdOutlineInfo } from "react-icons/md";
-import { useNavigate } from "react-router-dom";
+import { RiArrowRightSLine } from "react-icons/ri";
+import { useNavigate } from "react-router";
 import BackButton from "../BackButton";
 import Layout from "../Layout";
 
@@ -48,9 +48,12 @@ export default function OptionsMenu() {
           <li
             key={key}
             className="options-menu__list-item"
-            onClick={() => handleNavigate(key)}
           >
-            <button className="options-menu__button">
+            <button
+              type="button"
+              className="options-menu__button"
+              onClick={() => handleNavigate(key)}
+            >
               <div className="options-menu__label-wrapper">
                 <span className="options-menu__icon">{icon}</span>
                 <span className="options-menu__label">{label}</span>
