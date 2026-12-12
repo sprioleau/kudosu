@@ -1,0 +1,65 @@
+import { expect, test } from "@playwright/test";
+
+test.describe("navigation", () => {
+  test("home screen shows the daily challenge, new game and nav", async ({ page }) => {
+    await page.goto("/");
+    await expect(page).toHaveTitle("Kudosu");
+    await expect(page.locator(".daily-challenge-card")).toContainText("Daily Challenge");
+    await expect(page.getByRole("button", { name: "New Game" })).toBeAttached();
+    for (const label of ["Home", "Daily Challenges", "Statistics"]) {
+      await expect(page.getByRole("link", { name: label })).toBeAttached();
+    }
+  });
+
+  test("new game modal lists every difficulty and can be closed", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "New Game" }).click();
+    for (const difficulty of ["Easy", "Medium", "Hard", "Expert"]) {
+      await expect(page.getByRole("button", { name: difficulty, exact: true })).toBeVisible();
+    }
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("heading", { name: "New Game" })).toBeHidden();
+  });
+
+  test("daily challenges page renders the calendar", async ({ page }) => {
+    await page.goto("/daily-challenges");
+    await expect(page.locator(".daily-challenges__calendar")).toBeVisible();
+    await expect(page.locator(".daily-challenges__calendar button").first()).toBeVisible();
+  });
+
+  test("statistics page renders", async ({ page }) => {
+    await page.goto("/statistics");
+    await expect(page.getByRole("heading", { name: "Statistics" })).toBeVisible();
+    await expect(page.locator(".statistics__list")).toBeVisible();
+  });
+
+  test("options menu links to settings, how to play and about", async ({ page }) => {
+    await page.goto("/options");
+    for (const [label, path] of [
+      ["Settings", "/options/settings"],
+      ["How to Play", "/options/how-to-play"],
+      ["About Game", "/options/about-game"],
+    ] as const) {
+      await page.goto("/options");
+      await page.getByText(label, { exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+    }
+  });
+
+  test("unknown routes redirect home", async ({ page }) => {
+    await page.goto("/does-not-exist");
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("opening /game without a board redirects home", async ({ page }) => {
+    await page.goto("/game");
+    await expect(page).toHaveURL(/\/$/);
+  });
+
+  test("today's daily challenge starts a game", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".daily-challenge-card").click();
+    await expect(page).toHaveURL(/\/game$/);
+    await expect(page.locator(".board__cells .cell")).toHaveCount(81);
+  });
+});
