@@ -32,6 +32,8 @@
   // Background Color
   --c-ui-bg-l: 11;
   --c-ui-bg: hsl(0, 0%, calc(var(--c-ui-bg-l) * 1%));
+  // Raised surfaces, such as the chosen option in a segmented control.
+  --c-raised: hsl(0, 0%, 26%);
 
   --c-incorrect-h: max(calc(var(--c-accent-h) + 100), 345);
 }

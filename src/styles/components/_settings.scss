@@ -1,0 +1,161 @@
+.settings {
+  &__main {
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5em;
+    padding: 0 1em 1em;
+  }
+
+  &__heading {
+    font-size: 0.8em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 0.5em;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    padding: 0.75em;
+    border-radius: 0.5em;
+    background-color: hsla(var(--c-text-hsl), 0.04);
+
+    &:not(:last-child) {
+      margin-bottom: 0.5em;
+    }
+
+    &--stacked {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.75em;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+  }
+
+  &__label {
+    font-weight: 500;
+  }
+
+  &__description {
+    font-size: 0.85em;
+    line-height: 1.35;
+    opacity: 0.65;
+  }
+
+  &__fieldset {
+    border: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  // A legend can't be laid out by flexbox, so float it to keep the stacked row's spacing.
+  &__legend {
+    float: left;
+    width: 100%;
+    padding: 0;
+    margin-bottom: 0.75em;
+
+    + * {
+      clear: both;
+    }
+  }
+
+  label.settings__row {
+    cursor: pointer;
+  }
+
+  // On/off switch: a native checkbox restyled. The "on" track uses the accent colour, softened,
+  // so it reads as a state rather than a call to action.
+  &__switch {
+    --track-w: 2.75em;
+    --track-h: 1.6em;
+    --pad: 0.2em;
+    appearance: none;
+    flex: none;
+    position: relative;
+    width: var(--track-w);
+    height: var(--track-h);
+    margin: 0;
+    border-radius: 999px;
+    background-color: hsla(var(--c-text-hsl), 0.22);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: var(--pad);
+      left: var(--pad);
+      width: calc(var(--track-h) - var(--pad) * 2);
+      height: calc(var(--track-h) - var(--pad) * 2);
+      border-radius: 50%;
+      background-color: #fff;
+      box-shadow: 0 1px 2px hsla(0, 0%, 0%, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    &:checked {
+      background-color: hsla(var(--c-accent-hsl), 0.85);
+
+      &::before {
+        transform: translateX(calc(var(--track-w) - var(--track-h)));
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--c-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__reset-button {
+    align-self: flex-start;
+  }
+
+  &__confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    text-align: center;
+
+    h2 {
+      font-size: 1.4em;
+    }
+
+    p {
+      opacity: 0.8;
+      line-height: 1.4;
+    }
+  }
+
+  &__confirm-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75em;
+    margin-top: 0.5em;
+  }
+}

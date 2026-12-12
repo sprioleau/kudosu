@@ -3,6 +3,7 @@ import { AiOutlinePause } from "react-icons/ai";
 import { useNavigate } from "react-router";
 import { useElapsedTime } from "use-elapsed-time";
 import useGameStore from "@/store";
+import useSettingsStore from "@/store/settings";
 import { formatTime, toTitleCase } from "@/utils";
 
 const GameInfo = () => {
@@ -14,6 +15,8 @@ const GameInfo = () => {
   const elapsedTimeSeconds = useGameStore((s) => s.elapsedTimeSeconds);
   const pauseGame = useGameStore((s) => s.pauseGame);
   const updateElapsedTimeSeconds = useGameStore((s) => s.updateElapsedTimeSeconds);
+  const showTimer = useSettingsStore((s) => s.showTimer);
+  const mistakeLimit = useSettingsStore((s) => s.mistakeLimit);
 
   const { elapsedTime } = useElapsedTime({
     isPlaying: !isPaused,
@@ -58,14 +61,16 @@ const GameInfo = () => {
       <span className="game-info__difficulty">
         {mode === "killer" ? "Killer" : "Difficulty"}: {toTitleCase(difficulty)}
       </span>
-      <span className="game-info__attempts">Mistakes: {`${mistakes}/${totalMistakes}`}</span>
+      <span className="game-info__attempts">
+        Mistakes: {mistakeLimit ? `${mistakes}/${totalMistakes}` : mistakes}
+      </span>
       <span className="game-info__time">
         <button
           type="button"
           className="game-info__pause-button"
           onClick={handlePause}
         >
-          Time: {formatTime(elapsedTime)}{" "}
+          {showTimer ? `Time: ${formatTime(elapsedTime)} ` : "Pause "}
           <span className="game-info__pause-icon">
             <AiOutlinePause />
           </span>

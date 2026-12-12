@@ -14,6 +14,7 @@ import {
   getRemainingOptions,
 } from "@/utils";
 import type { IPuzzleCell, TBoard } from "@/utils/getBoard";
+import useSettingsStore from "./settings";
 
 export enum EDifficulty {
   easy = "easy",
@@ -236,8 +237,13 @@ const useGameStore = create<IGlobalState>()(
           let newResult = checkGameIsWon(newBoard) ? EGameResult.Win : s.result;
 
           if (!s.notesModeActive && newCell.value !== currentCell.correctValue) {
-            newMistakes[0] = Math.min(mistakes + 1, totalMistakes);
-            if (newMistakes[0] === totalMistakes) newResult = EGameResult.Lose;
+            // With the mistake limit off (Settings), mistakes are still counted but never end the game.
+            if (useSettingsStore.getState().mistakeLimit) {
+              newMistakes[0] = Math.min(mistakes + 1, totalMistakes);
+              if (newMistakes[0] >= totalMistakes) newResult = EGameResult.Lose;
+            } else {
+              newMistakes[0] = mistakes + 1;
+            }
           }
 
           const gameIsWon = newResult === EGameResult.Win;

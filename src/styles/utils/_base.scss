@@ -90,10 +90,27 @@ a {
   }
 }
 
+// Light theme: chosen in Settings (data-theme="light"), or following the device when the
+// setting is "System" (no data-theme, or anything but "dark").
+@mixin light-theme {
+  --c-text-l: 10%;
+  --c-ui-bg-l: 100;
+  --c-raised: hsl(0, 0%, 100%);
+  --c-complementary-text: hsl(36, 90%, 36%);
+  color-scheme: light;
+}
+
+:root[data-theme="light"] {
+  @include light-theme;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: light) {
-  :root {
-    --c-text-l: 10%;
-    --c-ui-bg-l: 100;
+  :root:not([data-theme="dark"]) {
+    @include light-theme;
   }
 }
 

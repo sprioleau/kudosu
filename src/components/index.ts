@@ -18,6 +18,7 @@ export { default as HowToPlay } from "./HowToPlay";
 export { default as IconButton } from "./IconButton";
 export { default as Layout } from "./Layout";
 export { default as Logo } from "./Logo";
+export { default as MiniBoard } from "./MiniBoard";
 export { default as Modal } from "./Modal";
 export { default as NumberSelect } from "./NumberSelect";
 export { default as OptionsButton } from "./OptionsButton";

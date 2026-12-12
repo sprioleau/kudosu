@@ -49,17 +49,95 @@ button,
     transform: scale(0.95);
   }
 
+  // Button hierarchy: the purple fill above is the primary style, kept for the one main action on
+  // each screen. Everything else uses the secondary style: a light purple tint with an outline.
+  &.secondary,
   &.ghost {
-    background-color: transparent;
-    border: 2px solid hsla(var(--c-accent-hsl));
+    background-color: hsla(var(--c-accent-hsl), 0.08);
+    border: 1.5px solid hsla(var(--c-accent-hsl), 0.55);
+    color: var(--c-text);
 
-    &:focus,
-    &:hover {
-      background-color: hsla(var(--c-accent-hsl), 0.3);
+    &:hover:not(:disabled),
+    &:focus-visible {
+      background-color: hsla(var(--c-accent-hsl), 0.18);
+    }
+  }
+
+  // For actions that delete data.
+  &.danger {
+    --c-danger: hsl(var(--c-incorrect-h), 85%, 60%);
+    background-color: transparent;
+    border: 1.5px solid var(--c-danger);
+    color: var(--c-danger);
+
+    &.filled {
+      background-color: var(--c-danger);
+      color: #fff;
     }
   }
 
   &.rounded-full {
     border-radius: 100vmax;
+  }
+}
+
+// Segmented control (e.g. Classic / Killer, theme). The chosen option is a raised neutral pill, so
+// purple stays reserved for primary actions.
+.segmented {
+  margin: 0;
+  border: 0;
+  min-width: 0;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  width: 100%;
+  padding: 0.25em;
+  gap: 0.25em;
+  border-radius: 999px;
+  background-color: hsla(var(--c-text-hsl), 0.08);
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0.4em 0.75em;
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--c-text);
+    font-weight: 500;
+    opacity: 0.7;
+
+    &[aria-pressed="true"],
+    &:has(input:checked) {
+      background-color: var(--c-raised);
+      box-shadow: 0 1px 3px hsla(0, 0%, 0%, 0.25);
+      font-weight: 600;
+      opacity: 1;
+    }
+
+    &:not(.cell__button):hover:not(:disabled) {
+      box-shadow: 0 0 0 2px hsla(var(--c-accent-hsl), 0.5);
+    }
+
+    &[aria-pressed="true"]:not(.cell__button):hover,
+    &:has(input:checked):hover {
+      box-shadow:
+        0 1px 3px hsla(0, 0%, 0%, 0.25),
+        0 0 0 2px hsla(var(--c-accent-hsl), 0.5);
+    }
+
+    &:not(.cell__button):focus-visible,
+    &:has(input:focus-visible) {
+      box-shadow: 0 0 0 2px var(--c-accent);
+    }
+
+    &:not(.cell__button):focus:not(:focus-visible):not(:hover) {
+      box-shadow: none;
+    }
+
+    &[aria-pressed="true"]:not(.cell__button):focus:not(:focus-visible):not(:hover) {
+      box-shadow: 0 1px 3px hsla(0, 0%, 0%, 0.25);
+    }
   }
 }

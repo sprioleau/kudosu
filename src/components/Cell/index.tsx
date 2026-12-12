@@ -1,5 +1,6 @@
 import { createRef, useCallback, useEffect } from "react";
 import useGameStore, { EGameResult } from "@/store";
+import useSettingsStore from "@/store/settings";
 import {
   getCellButtonClasses,
   getIsTruthyEqual,
@@ -23,6 +24,8 @@ const Cell = ({ cell, cageOutline }: IProps) => {
   const navigateToNextCell = useGameStore((s) => s.navigateToNextCell);
   const isPaused = useGameStore((s) => s.isPaused);
   const result = useGameStore((s) => s.result);
+  const highlightArea = useSettingsStore((s) => s.highlightArea);
+  const highlightMatching = useSettingsStore((s) => s.highlightMatching);
   const cellRef = createRef<HTMLButtonElement>();
 
   useEffect(() => {
@@ -107,10 +110,10 @@ const Cell = ({ cell, cageOutline }: IProps) => {
         data-row={row}
         data-col={col}
         data-region={region % 2 === 0 ? "even" : "odd"}
-        data-row-selected={getIsTruthyEqual(row, selectedRow)}
-        data-col-selected={getIsTruthyEqual(col, selectedCol)}
-        data-region-selected={getIsTruthyEqual(region, selectedRegion)}
-        data-value-selected={getIsTruthyEqual(value, selectedValue)}
+        data-row-selected={highlightArea && getIsTruthyEqual(row, selectedRow)}
+        data-col-selected={highlightArea && getIsTruthyEqual(col, selectedCol)}
+        data-region-selected={highlightArea && getIsTruthyEqual(region, selectedRegion)}
+        data-value-selected={highlightMatching && getIsTruthyEqual(value, selectedValue)}
         data-value-incorrect={value && !isCorrect && !isGiven}
         onClick={handleSelectCell}
         onKeyDown={handleKeyDownSelectCell}

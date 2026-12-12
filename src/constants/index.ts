@@ -7,6 +7,7 @@ export const DAYS_IN_YEAR = 365;
 export const STORAGE_KEYS = {
   LOCAL_STORAGE: {
     CURRENT_GAME_STATE: "current_game_state",
+    SETTINGS: "settings",
   },
   INDEXEDDB: {
     NAME: "kudosu",
