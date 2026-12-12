@@ -3,6 +3,7 @@ export { default as formatTime } from "./formatTime";
 export { default as getBoard } from "./getBoard";
 export { default as getBoardId } from "./getBoardId";
 export { default as getBoardRegion } from "./getBoardRegion";
+export { default as getCageOutlines } from "./getCageOutlines";
 export { default as getCellButtonClasses } from "./getCellButtonClasses";
 export { default as getGameProgressByDayOfYear } from "./getGameProgressByDayOfYear";
 export { default as getGamesPlayed } from "./getGamesPlayed";

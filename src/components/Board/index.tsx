@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router";
 import { GameResultModal, Modal, PauseModal } from "@/components";
 import { SUDOKU_PUZZLE_SIZE } from "@/constants";
 import { usePersistGameData } from "@/hooks";
 import useGameStore from "@/store";
+import { getCageOutlines } from "@/utils";
 import type { IPuzzleCell } from "@/utils/getBoard";
 import Cell from "../Cell";
 
@@ -15,6 +16,9 @@ const Board = () => {
   const result = useGameStore((s) => s.result);
   const resumeGame = useGameStore((s) => s.resumeGame);
   const isPaused = useGameStore((s) => s.isPaused);
+  const mode = useGameStore((s) => s.mode);
+  const cages = useGameStore((s) => s.cages);
+  const cageOutlines = useMemo(() => getCageOutlines(cages), [cages]);
 
   usePersistGameData();
 
@@ -32,12 +36,16 @@ const Board = () => {
   if (!board) return null;
 
   return (
-    <div className="board">
+    <div
+      className="board"
+      data-mode={mode ?? "classic"}
+    >
       <ol className="board__cells">
         {Object.values(board).map((cell: IPuzzleCell) => (
           <Cell
             key={cell.key}
             cell={cell}
+            cageOutline={cageOutlines[cell.key]}
           />
         ))}
       </ol>

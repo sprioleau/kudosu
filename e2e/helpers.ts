@@ -33,12 +33,17 @@ export const numberButton = (page: Page, value: number) =>
 export const actionButton = (page: Page, label: "Undo" | "Erase" | "Notes" | "Hint") =>
   page.locator(".action-toolbar__button", { hasText: label });
 
-export async function startNewGame(page: Page, difficulty = "Easy") {
+export async function startNewGame(
+  page: Page,
+  difficulty = "Easy",
+  mode: "Classic" | "Killer" = "Classic",
+) {
   await page.goto("/");
   await page.getByRole("button", { name: "New Game" }).click();
   await expect(page.getByRole("heading", { name: "New Game" })).toBeVisible();
+  await page.getByRole("button", { name: mode, exact: true }).click();
   await page.getByRole("button", { name: difficulty, exact: true }).click();
-  await expect(page).toHaveURL(/\/game$/);
+  await expect(page).toHaveURL(/\/game$/, { timeout: 15_000 });
   await expect(page.locator(".board__cells .cell")).toHaveCount(81);
 }
 

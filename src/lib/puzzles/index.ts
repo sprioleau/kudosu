@@ -1,7 +1,7 @@
 import type { IGeneratedPuzzle } from "./classic";
 import type { IPuzzleRequest } from "./generate";
 
-export type { IGeneratedPuzzle, TDifficultyName } from "./classic";
+export type { IGeneratedPuzzle, IKillerCage, TDifficultyName, TGameMode } from "./classic";
 export type { IPuzzleRequest } from "./generate";
 
 type TPending = { resolve: (p: IGeneratedPuzzle) => void; reject: (e: Error) => void };
@@ -42,7 +42,7 @@ function runGenerator(request: IPuzzleRequest): Promise<IGeneratedPuzzle> {
 }
 
 const prefetched = new Map<string, Promise<IGeneratedPuzzle>>();
-const cacheKey = (request: IPuzzleRequest) => request.difficulty;
+const cacheKey = (request: IPuzzleRequest) => `${request.mode ?? "classic"}_${request.difficulty}`;
 const storageKey = (request: IPuzzleRequest) => `prefetched_puzzle_${cacheKey(request)}`;
 
 // Prefetched puzzles are also kept in localStorage so they survive a reload.

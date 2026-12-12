@@ -1,11 +1,19 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import type { TGameMode } from "@/lib/puzzles";
 import useGameStore, { EDifficulty } from "@/store";
 import { toTitleCase } from "@/utils";
+
+const GAME_MODES: { value: TGameMode; label: string }[] = [
+  { value: "classic", label: "Classic" },
+  { value: "killer", label: "Killer" },
+];
 
 export default function DifficultySelectModal() {
   const createBoard = useGameStore((s) => s.createBoard);
   const navigate = useNavigate();
+  const lastMode = useGameStore((s) => s.mode);
+  const [mode, setMode] = useState<TGameMode>(lastMode ?? "classic");
   const [generatingDifficulty, setGeneratingDifficulty] = useState<EDifficulty>();
 
   const handleDifficultySelect = async (difficulty: EDifficulty) => {
@@ -13,6 +21,7 @@ export default function DifficultySelectModal() {
     setGeneratingDifficulty(difficulty);
     try {
       await createBoard({
+        mode,
         difficulty,
         onBoardCreated: () => navigate("/game"),
       });
@@ -32,6 +41,21 @@ export default function DifficultySelectModal() {
           {generatingDifficulty ? "Creating your puzzle…" : "Select difficulty"}
         </span>
       </header>
+      <fieldset className="difficulty-select__modes">
+        <legend className="visually-hidden">Game mode</legend>
+        {GAME_MODES.map(({ value, label }) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={mode === value}
+            className="difficulty-select__mode"
+            onClick={() => setMode(value)}
+            disabled={Boolean(generatingDifficulty)}
+          >
+            {label}
+          </button>
+        ))}
+      </fieldset>
       <main className="difficulty-select__main">
         <ol className="difficulty-select__buttons-list">
           {Object.values(EDifficulty).map((difficulty) => (

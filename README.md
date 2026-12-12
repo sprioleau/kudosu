@@ -8,6 +8,12 @@ Since my phone was in Airplane mode, I didn't see any ads and it was glorious! I
 
 This is that game.
 
+## 🎮 Game modes
+
+- **Classic Sudoku** in four difficulties (Easy, Medium, Hard, Expert), generated with [sudoku-core](https://www.npmjs.com/package/sudoku-core). Every puzzle has exactly one solution.
+- **Killer Sudoku**: cages with dashed outlines and target sums. Digits in a cage add up to its sum and never repeat. Every layout is checked by a cage-aware solver to have exactly one solution.
+- **Daily challenges**, one classic puzzle per day.
+
 ## 🔗 Links
 
 - 🚀 Deployed at [kudosu.netlify.app][deployed-url]
@@ -47,6 +53,7 @@ Run `pnpm exec playwright install chromium` once before the first end-to-end run
 | TypeScript 7  | Type checking             |
 | React 19      | Interactivity             |
 | React Router  | Routing                   |
+| sudoku-core   | Puzzle generation         |
 | Zustand       | Game state                |
 | Vite          | Build tool                |
 | Biome         | Linting and formatting    |

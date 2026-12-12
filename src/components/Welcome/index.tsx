@@ -27,6 +27,7 @@ export default function Welcome() {
   const result = useGameStore((s) => s.result);
   const resumeGame = useGameStore((s) => s.resumeGame);
   const difficulty = useGameStore((s) => s.difficulty);
+  const mode = useGameStore((s) => s.mode);
 
   const handleShowDifficultySelectModal = () => {
     setShouldShowDifficultySelectModal(true);
@@ -75,7 +76,8 @@ export default function Welcome() {
             Continue Game{" "}
             <span className="welcome__button-secondary text-muted">
               <BiTimeFive />
-              &nbsp;{formatTime(elapsedTimeSeconds)} - {toTitleCase(difficulty)}
+              &nbsp;{formatTime(elapsedTimeSeconds)} - {mode === "killer" ? "Killer " : ""}
+              {toTitleCase(difficulty)}
             </span>
           </button>
         )}
