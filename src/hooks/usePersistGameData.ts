@@ -4,6 +4,7 @@ import useGameStore, { type IInitialState } from "@/store";
 
 export type TExsistingGameState = Pick<
   IInitialState,
+  | "mode"
   | "board"
   | "dailyChallengeData"
   | "difficulty"
@@ -20,6 +21,7 @@ export default function usePersistGameData() {
   useEffect(() => {
     const unsubscribe = useGameStore.subscribe(
       async ({
+        mode,
         board,
         dailyChallengeData,
         difficulty,
@@ -32,6 +34,7 @@ export default function usePersistGameData() {
         if (!boardId) return;
 
         await localforage.setItem(boardId, {
+          mode,
           board,
           dailyChallengeData,
           difficulty,

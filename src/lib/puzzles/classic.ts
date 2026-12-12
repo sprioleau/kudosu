@@ -1,13 +1,23 @@
 import { type Difficulty as CoreDifficulty, generate, getUniqueSolution } from "sudoku-core";
 
 export type TDifficultyName = "easy" | "medium" | "hard" | "expert";
+export type TGameMode = "classic" | "killer";
+
+export interface IKillerCage {
+  /** Cell indices, 0 to 80, row-major. */
+  cells: number[];
+  sum: number;
+}
 
 export interface IGeneratedPuzzle {
+  mode: TGameMode;
   /** 81 characters, digits for givens and "-" for empty cells. */
   puzzle: string;
   /** 81 digits. */
   solution: string;
   difficulty: TDifficultyName;
+  /** Killer Sudoku only. */
+  cages?: IKillerCage[];
 }
 
 /**
@@ -28,5 +38,10 @@ export function generateClassic(difficulty: TDifficultyName, seed?: number): IGe
   const board = generate(CLASSIC_LEVELS[difficulty], seed === undefined ? undefined : { seed });
   const solution = getUniqueSolution(board);
   if (!solution) throw new Error("sudoku-core returned a puzzle without a unique solution");
-  return { puzzle: toPuzzleString(board), solution: solution.join(""), difficulty };
+  return {
+    mode: "classic",
+    puzzle: toPuzzleString(board),
+    solution: solution.join(""),
+    difficulty,
+  };
 }

@@ -9,6 +9,7 @@ const GameInfo = () => {
   const navigate = useNavigate();
   const [mistakes, totalMistakes] = useGameStore((s) => s.mistakes);
   const difficulty = useGameStore((s) => s.difficulty);
+  const mode = useGameStore((s) => s.mode);
   const isPaused = useGameStore((s) => s.isPaused);
   const elapsedTimeSeconds = useGameStore((s) => s.elapsedTimeSeconds);
   const pauseGame = useGameStore((s) => s.pauseGame);
@@ -54,7 +55,9 @@ const GameInfo = () => {
 
   return (
     <div className="game-info">
-      <span className="game-info__difficulty">Difficulty: {toTitleCase(difficulty)}</span>
+      <span className="game-info__difficulty">
+        {mode === "killer" ? "Killer" : "Difficulty"}: {toTitleCase(difficulty)}
+      </span>
       <span className="game-info__attempts">Mistakes: {`${mistakes}/${totalMistakes}`}</span>
       <span className="game-info__time">
         <button

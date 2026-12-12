@@ -7,13 +7,16 @@ import {
   handleSelectCellWithKeyboard,
 } from "@/utils";
 import type { IPuzzleCell } from "@/utils/getBoard";
+import type { ICellCageOutline } from "@/utils/getCageOutlines";
 
 export interface IProps {
   key: number;
   cell: IPuzzleCell;
+  /** Killer Sudoku: how this cell's part of its cage outline is drawn. */
+  cageOutline?: ICellCageOutline;
 }
 
-const Cell = ({ cell }: IProps) => {
+const Cell = ({ cell, cageOutline }: IProps) => {
   const selectCell = useGameStore((s) => s.selectCell);
   const selectedCell = useGameStore((s) => s.selectedCell);
   const selectNumberOption = useGameStore((s) => s.selectNumberOption);
@@ -48,7 +51,55 @@ const Cell = ({ cell }: IProps) => {
   const numberOptions = getNumberOptions();
 
   return (
-    <li className="cell">
+    <li
+      className="cell"
+      data-has-cage={Boolean(cageOutline)}
+    >
+      {cageOutline && (
+        <span
+          className="cell__cage"
+          aria-hidden="true"
+          data-top={cageOutline.top}
+          data-right={cageOutline.right}
+          data-bottom={cageOutline.bottom}
+          data-left={cageOutline.left}
+          data-has-sum={cageOutline.sum !== undefined}
+          data-sum-digits={String(cageOutline.sum ?? "").length}
+        >
+          {cageOutline.cornerTopLeft && (
+            <span
+              className="cell__cage-corner"
+              data-corner="top-left"
+            />
+          )}
+          {cageOutline.cornerTopRight && (
+            <span
+              className="cell__cage-corner"
+              data-corner="top-right"
+            />
+          )}
+          {cageOutline.cornerBottomLeft && (
+            <span
+              className="cell__cage-corner"
+              data-corner="bottom-left"
+            />
+          )}
+          {cageOutline.cornerBottomRight && (
+            <span
+              className="cell__cage-corner"
+              data-corner="bottom-right"
+            />
+          )}
+        </span>
+      )}
+      {cageOutline?.sum !== undefined && (
+        <span
+          className="cell__cage-sum"
+          data-testid="cage-sum"
+        >
+          {cageOutline.sum}
+        </span>
+      )}
       <button
         type="button"
         ref={cellRef}

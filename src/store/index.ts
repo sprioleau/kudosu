@@ -5,7 +5,7 @@ import { EAction } from "@/components/ActionToolbar";
 import { STORAGE_KEYS, SUDOKU_PUZZLE_SIZE } from "@/constants";
 import puzzlesByDay from "@/constants/puzzlesByDay.json";
 import type { TExsistingGameState } from "@/hooks/usePersistGameData";
-import { generatePuzzle } from "@/lib/puzzles";
+import { generatePuzzle, type IKillerCage, type TGameMode } from "@/lib/puzzles";
 import {
   checkGameIsWon,
   getBoard,
@@ -38,6 +38,10 @@ interface IDailyChallengeData {
 }
 
 export interface IInitialState {
+  /** Missing in games saved before Killer Sudoku existed; treat as "classic". */
+  mode: TGameMode;
+  /** Killer Sudoku cages; undefined for classic games. */
+  cages: IKillerCage[] | undefined;
   selectedCell: IPuzzleCell | undefined;
   board: TBoard | undefined;
   boardId: string | undefined;
@@ -58,6 +62,7 @@ const MISTAKES_ALLOWED = 3;
 export const HINTS_ALLOWED = 3;
 
 interface ICreateBoardOptions {
+  mode?: TGameMode;
   difficulty: EDifficulty;
   puzzle?: string;
   solution?: string;
@@ -88,6 +93,8 @@ interface IGlobalState extends IInitialState {
 }
 
 const initialState: IInitialState = {
+  mode: "classic",
+  cages: undefined,
   selectedCell: undefined,
   board: undefined,
   boardId: undefined,
@@ -109,8 +116,8 @@ const useGameStore = create<IGlobalState>()(
     (set) => ({
       ...initialState,
 
-      createBoard: async ({ difficulty, onBoardCreated }) => {
-        const generated = await generatePuzzle({ difficulty });
+      createBoard: async ({ mode = "classic", difficulty, onBoardCreated }) => {
+        const generated = await generatePuzzle({ mode, difficulty });
         const { puzzle, solution, difficulty: appliedDifficulty } = generated;
         const board = getBoard(puzzle, solution);
         const boardId = getBoardId(generated);
@@ -119,6 +126,8 @@ const useGameStore = create<IGlobalState>()(
 
         set({
           ...initialState,
+          mode,
+          cages: generated.cages,
           board,
           boardId,
           difficulty: EDifficulty[appliedDifficulty],
@@ -136,7 +145,7 @@ const useGameStore = create<IGlobalState>()(
           await localforage.getItem(puzzleString);
 
         if (existingGameState && !existingGameState.result) {
-          set({ ...existingGameState });
+          set({ ...existingGameState, mode: "classic", cages: undefined });
           if (onBoardCreated) return onBoardCreated();
           return;
         }

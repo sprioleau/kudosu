@@ -127,3 +127,117 @@
     }
   }
 }
+
+// Killer Sudoku cages: a dashed outline drawn just inside each cage, with the sum in the
+// cage's top-left corner. Each cell draws the sides that border another cage; sides shared
+// with the same cage stretch across the grid gap so the outline is continuous.
+.cell[data-has-cage="true"] {
+  --cage-font-size: clamp(9px, 15cqmin, 14px);
+  position: relative;
+  container-type: size;
+
+  .cell__notes {
+    padding-top: 0.55em;
+  }
+}
+
+.cell__cage {
+  --inset: 4px;
+  --outside: calc(-1 * var(--gap, 1px));
+  --line: 1px dashed hsla(var(--c-text-hsl), 0.6);
+  --sum-height: 1.05em;
+  --sum-width: 1.15em;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  font-size: var(--cage-font-size);
+  top: var(--outside);
+  right: var(--outside);
+  bottom: var(--outside);
+  left: var(--outside);
+
+  &[data-top="true"] {
+    top: var(--inset);
+    border-top: var(--line);
+  }
+
+  &[data-right="true"] {
+    right: var(--inset);
+    border-right: var(--line);
+  }
+
+  &[data-bottom="true"] {
+    bottom: var(--inset);
+    border-bottom: var(--line);
+  }
+
+  &[data-left="true"] {
+    left: var(--inset);
+    border-left: var(--line);
+  }
+
+  // Leave a gap in the outline behind the sum.
+  &[data-has-sum="true"] {
+    -webkit-mask:
+      linear-gradient(#000 0 0) top left / var(--sum-width) var(--sum-height) no-repeat,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) top left / var(--sum-width) var(--sum-height) no-repeat,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+
+  &[data-sum-digits="2"] {
+    --sum-width: 1.75em;
+  }
+}
+
+// Inner corners: anchored to the cell's corner (the span reaches across the gap there), sized so
+// their 1px borders sit exactly on the neighbouring cells' outlines.
+.cell__cage-corner {
+  position: absolute;
+  width: calc(var(--inset) + var(--gap, 1px) + 1px);
+  height: calc(var(--inset) + var(--gap, 1px) + 1px);
+
+  &[data-corner="top-left"] {
+    top: 0;
+    left: 0;
+    border-right: var(--line);
+    border-bottom: var(--line);
+  }
+
+  &[data-corner="top-right"] {
+    top: 0;
+    right: 0;
+    border-left: var(--line);
+    border-bottom: var(--line);
+  }
+
+  &[data-corner="bottom-left"] {
+    bottom: 0;
+    left: 0;
+    border-right: var(--line);
+    border-top: var(--line);
+  }
+
+  &[data-corner="bottom-right"] {
+    bottom: 0;
+    right: 0;
+    border-left: var(--line);
+    border-top: var(--line);
+  }
+}
+
+.cell__cage-sum {
+  position: absolute;
+  z-index: 3;
+  top: 1px;
+  left: 2px;
+  pointer-events: none;
+  font-size: var(--cage-font-size);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--c-text);
+  opacity: 0.85;
+}

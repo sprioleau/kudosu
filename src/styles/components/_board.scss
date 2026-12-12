@@ -2,6 +2,7 @@
   --gap: 1px;
   aspect-ratio: 1 / 1;
   position: relative;
+  isolation: isolate;
   padding: var(--gap);
 
   &__cells {

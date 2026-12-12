@@ -9,6 +9,7 @@ import {
   startNewGame,
   wrongValueFor,
 } from "./helpers";
+import { expectModalOnTop } from "./modal-layering";
 
 test.describe("gameplay", () => {
   test.beforeEach(async ({ page }) => {
@@ -121,6 +122,7 @@ test.describe("gameplay", () => {
       await page.keyboard.press(String(cell.correctValue));
     }
     await expect(page.getByRole("heading", { name: "You Win!" })).toBeVisible();
+    await expectModalOnTop(page);
     await page.getByRole("button", { name: "Start New Game" }).click();
     await expect(page).toHaveURL(/\/$/);
   });

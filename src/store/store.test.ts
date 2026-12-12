@@ -5,9 +5,17 @@ import { getFixturePuzzle } from "@/test/fixtures";
 import type { IPuzzleCell } from "@/utils/getBoard";
 
 vi.mock("@/lib/puzzles", () => ({
-  generatePuzzle: async ({ difficulty }: { difficulty: string }) => ({
+  generatePuzzle: async ({
+    difficulty,
+    mode = "classic",
+  }: {
+    difficulty: string;
+    mode?: string;
+  }) => ({
     ...getFixturePuzzle(),
     difficulty,
+    mode,
+    cages: mode === "killer" ? [{ cells: [...Array(81).keys()], sum: 405 }] : undefined,
   }),
 }));
 
@@ -144,5 +152,22 @@ describe("game store", () => {
     enter(cell, cell.correctValue);
     const persisted = JSON.parse(window.localStorage.getItem("current_game_state") ?? "{}");
     expect(persisted.state.board[cell.key].value).toBe(cell.correctValue);
+  });
+
+  it("starts a Killer game with its cages and goes back to classic for the next game", async () => {
+    await state().createBoard({ mode: "killer", difficulty: EDifficulty.hard });
+    expect(state().mode).toBe("killer");
+    expect(state().cages).toHaveLength(1);
+    expect(state().boardId?.startsWith("k")).toBe(true);
+    await state().createBoard({ difficulty: EDifficulty.hard });
+    expect(state().mode).toBe("classic");
+    expect(state().cages).toBeUndefined();
+  });
+
+  it("loads daily challenges as classic games even after a Killer game", async () => {
+    await state().createBoard({ mode: "killer", difficulty: EDifficulty.easy });
+    await state().createBoardFromDayOfYear({ dayOfYear: 2 });
+    expect(state().mode).toBe("classic");
+    expect(state().cages).toBeUndefined();
   });
 });
