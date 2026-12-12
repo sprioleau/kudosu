@@ -16,5 +16,7 @@ export default defineConfig({
     include: ["src/**/*.test.{ts,tsx}"],
     setupFiles: ["./src/test/setup.ts"],
     restoreMocks: true,
+    // Generating hard puzzles in the generator tests can take a few seconds on CI runners.
+    testTimeout: 30_000,
   },
 });
