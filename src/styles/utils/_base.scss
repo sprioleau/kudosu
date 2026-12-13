@@ -155,9 +155,15 @@ a {
   body::before {
     content: "";
     position: fixed;
-    inset: 0;
+    // Oversized and rotated as one layer, so each row of logos stays on one
+    // straight line tilted up and to the right.
+    top: 50%;
+    left: 50%;
+    width: 300vmax;
+    height: 300vmax;
+    transform: translate(-50%, -50%) rotate(-25deg);
     background-color: var(--c-backdrop-logo);
-    mask: url("/images/logo-pattern.svg") repeat center / 340px 260px;
+    mask: url("/images/logo-pattern.svg") repeat center / 290px 280px;
     pointer-events: none;
   }
 
