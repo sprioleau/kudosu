@@ -32,13 +32,14 @@ button,
     --border-opacity: 0.8;
   }
 
-  &:focus,
+  // Show the focus ring for keyboard focus only, so a button focused on open (Resume, Start New
+  // Game) doesn't look outlined to someone using touch or a mouse.
   &:focus-visible {
     --border-opacity: 1;
   }
 
   &:not(.cell__button):hover,
-  &:not(.cell__button):focus {
+  &:not(.cell__button):focus-visible {
     --border-width: 2px;
     box-shadow:
       0 0 0 var(--border-width) var(--c-ui-bg),
