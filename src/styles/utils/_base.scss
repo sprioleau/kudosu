@@ -104,8 +104,8 @@ a {
   --c-incorrect-text: #d12d00;
   --c-danger: #cb3910;
   --c-accent-text: var(--purple-700); // 6.9:1 on white
-  --c-backdrop-logo: hsla(273, 100%, 45%, 0.07);
-  --vignette-strength: 0.12;
+  --c-backdrop-logo: hsla(0, 0%, 0%, 0.06);
+  --c-vignette: hsl(0, 0%, 90%);
   --c-modal-bg: hsl(0, 0%, 100%);
   --c-modal-edge: hsla(0, 0%, 0%, 0.06);
   --modal-shadow-strength: 0.18;
@@ -150,7 +150,7 @@ a {
     zoom: var(--app-zoom, 1);
   }
 
-  // Backdrop: the Kudosu lockup, tilted and repeated in a half-drop pattern, faded well back.
+  // Backdrop: the Kudosu lockup in one neutral grey, tilted and repeated in a half-drop pattern.
   // It's one small SVG used as a mask, so the colour follows the theme and it costs one paint.
   body::before {
     content: "";
@@ -167,15 +167,16 @@ a {
     pointer-events: none;
   }
 
-  // Vignette around the edges of the window.
+  // Vignette around the edges of the window. It ends in a solid neutral, so the
+  // logos fade out into it instead of being cut off.
   body::after {
     content: "";
     position: fixed;
     inset: 0;
     background: radial-gradient(
-      ellipse 75% 75% at center,
-      transparent 45%,
-      hsla(0, 0%, 0%, var(--vignette-strength)) 100%
+      ellipse closest-side at center,
+      transparent 35%,
+      var(--c-vignette) 100%
     );
     pointer-events: none;
   }
