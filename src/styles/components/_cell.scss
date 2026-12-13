@@ -107,6 +107,15 @@
   &__button {
     --lightness: 0%;
 
+    // Darker number colours for a white board (each at least 4.5:1).
+    &.correct {
+      color: var(--purple-700);
+    }
+
+    &.incorrect {
+      color: var(--c-incorrect-text);
+    }
+
     &[data-region-selected="true"] {
       --opacity: 0.25;
     }

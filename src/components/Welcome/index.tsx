@@ -74,7 +74,7 @@ export default function Welcome() {
             autoFocus
           >
             Continue Game{" "}
-            <span className="welcome__button-secondary text-muted">
+            <span className="welcome__button-secondary">
               <BiTimeFive />
               &nbsp;{formatTime(elapsedTimeSeconds)} - {mode === "killer" ? "Killer " : ""}
               {toTitleCase(difficulty)}

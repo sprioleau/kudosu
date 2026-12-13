@@ -72,6 +72,16 @@
           }
         }
       }
+    },
+    {
+      "includes": ["src/styles/utils/_cursor.scss"],
+      "linter": {
+        "rules": {
+          "complexity": {
+            "noImportantStyles": "off"
+          }
+        }
+      }
     }
   ]
 }

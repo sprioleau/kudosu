@@ -96,7 +96,16 @@ a {
   --c-text-l: 10%;
   --c-ui-bg-l: 100;
   --c-raised: hsl(0, 0%, 100%);
-  --c-complementary-text: hsl(36, 90%, 36%);
+  // Text colours darkened for white backgrounds, each at least 4.6:1 (WCAG AA).
+  --c-complementary-text: #9b6008;
+  --c-row-text: #d60084;
+  --c-column-text: #137c64;
+  --c-block-text: #8e43ea;
+  --c-incorrect-text: #d12d00;
+  --c-danger: #cb3910;
+  --c-accent-text: var(--purple-700); // 6.9:1 on white
+  --c-backdrop-logo: hsla(273, 100%, 45%, 0.07);
+  --vignette-strength: 0.12;
   --c-modal-bg: hsl(0, 0%, 100%);
   --c-modal-edge: hsla(0, 0%, 0%, 0.06);
   --modal-shadow-strength: 0.18;
@@ -117,14 +126,51 @@ a {
   }
 }
 
-// Desktop: the game is a 9:16 card. Size it from the window height too, so the whole card
-// (header through number pad) fits on screen instead of running off the bottom.
+// Desktop: the game is laid out on a phone-sized 9:16 canvas, then zoomed (--app-zoom, set by
+// useDesktopScale) so the card fills about 70% of the window height. Pop-ups render outside the
+// card, so they get the same zoom.
 @media (min-width: 701px) {
   body {
     height: 100dvh;
+    min-height: 100dvh;
   }
 
   #root {
-    width: min(100%, 700px, calc((100dvh - 4em) * 9 / 16));
+    position: relative;
+    z-index: 1;
+    width: 412px;
+    height: 732px;
+    max-width: none;
+    max-height: none;
+    aspect-ratio: auto;
+    zoom: var(--app-zoom, 1);
+  }
+
+  .modal__content {
+    zoom: var(--app-zoom, 1);
+  }
+
+  // Backdrop: the Kudosu lockup, tilted and repeated in a half-drop pattern, faded well back.
+  // It's one small SVG used as a mask, so the colour follows the theme and it costs one paint.
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-color: var(--c-backdrop-logo);
+    mask: url("/images/logo-pattern.svg") repeat center / 340px 260px;
+    pointer-events: none;
+  }
+
+  // Vignette around the edges of the window.
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 75% 75% at center,
+      transparent 45%,
+      hsla(0, 0%, 0%, var(--vignette-strength)) 100%
+    );
+    pointer-events: none;
   }
 }

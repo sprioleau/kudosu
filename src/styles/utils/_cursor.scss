@@ -1,0 +1,12 @@
+// Game cursor for mouse and trackpad users: a large Figma-style purple arrow everywhere, including
+// over buttons and cells, where hover styles already show what's clickable. Components set their
+// own cursors (pointer, not-allowed), so this needs !important to override them all; biome.json
+// allows it in this file only.
+@media (hover: hover) and (pointer: fine) {
+  html,
+  html * {
+    cursor:
+      image-set(url("/images/cursors/pointer.png") 1x, url("/images/cursors/pointer@2x.png") 2x) 5 4,
+      auto !important;
+  }
+}

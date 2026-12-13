@@ -5,7 +5,7 @@ import { STORAGE_KEYS } from "@/constants";
 export type TTheme = "system" | "light" | "dark";
 
 export interface ISettings {
-  /** Colour scheme. "system" follows the device setting. */
+  /** Colour scheme. Dark by default; "system" follows the device setting. */
   theme: TTheme;
   /** Shade the row, column and box of the selected cell. */
   highlightArea: boolean;
@@ -23,7 +23,7 @@ interface ISettingsState extends ISettings {
 }
 
 export const DEFAULT_SETTINGS: ISettings = {
-  theme: "system",
+  theme: "dark",
   highlightArea: true,
   highlightMatching: true,
   showTimer: true,
@@ -37,7 +37,17 @@ const useSettingsStore = create<ISettingsState>()(
       setSetting: (key, value) => set({ [key]: value } as Partial<ISettings>),
       resetSettings: () => set({ ...DEFAULT_SETTINGS }),
     }),
-    { name: STORAGE_KEYS.LOCAL_STORAGE.SETTINGS },
+    {
+      name: STORAGE_KEYS.LOCAL_STORAGE.SETTINGS,
+      // Version 1 made dark the default theme. Saved settings from before then still say "system"
+      // because that was the old default, not a choice, so move them to dark.
+      version: 1,
+      migrate: (persisted, version) => {
+        const settings = persisted as Partial<ISettings>;
+        if (version < 1 && settings.theme === "system") return { ...settings, theme: "dark" };
+        return settings;
+      },
+    },
   ),
 );
 

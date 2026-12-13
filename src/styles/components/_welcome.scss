@@ -37,9 +37,11 @@
     line-height: 1.15;
   }
 
+  // The time and difficulty under "Continue Game", on the purple button: white, not muted grey.
   &__button-secondary {
     font-size: 0.85em;
     display: flex;
     align-items: center;
+    color: var(--c-on-primary);
   }
 }

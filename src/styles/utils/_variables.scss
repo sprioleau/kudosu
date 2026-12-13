@@ -14,6 +14,34 @@
   --c-accent-hsl: var(--c-accent-h), var(--c-accent-s), var(--c-accent-l);
   --c-accent: hsl(var(--c-accent-hsl));
 
+  // Purple scale, Tailwind-style (50 lightest to 950 darkest), all at the brand hue. 600 is the
+  // brand purple. Components use the semantic tokens below rather than these steps directly.
+  --purple-50: hsl(273, 100%, 97%);
+  --purple-100: hsl(273, 100%, 94%);
+  --purple-200: hsl(273, 100%, 88%);
+  --purple-300: hsl(273, 100%, 80%);
+  --purple-400: hsl(273, 100%, 70%);
+  --purple-500: hsl(273, 100%, 62%);
+  --purple-600: hsl(273, 100%, 55%);
+  --purple-700: hsl(273, 100%, 45%);
+  --purple-800: hsl(273, 100%, 36%);
+  --purple-900: hsl(273, 100%, 28%);
+  --purple-950: hsl(273, 100%, 18%);
+
+  // Semantic colour tokens (dark theme; light theme values are in _base.scss). Contrast ratios
+  // are against the page background and meet WCAG 2 AA: 4.5:1 for text, 3:1 for UI parts.
+  --c-primary: var(--purple-600); // filled buttons: white text on it is 5.4:1
+  --c-on-primary: #fff;
+  --c-accent-text: var(--purple-400); // purple text and links: 5.2:1 on the dark background
+
+  // Destructive actions (Reset). Light theme uses a darker red, in _base.scss.
+  --c-danger: hsl(13, 85%, 60%);
+  --c-danger-fill: #cb3910; // white text on it is 5.1:1
+
+  // Desktop backdrop
+  --c-backdrop-logo: hsla(273, 100%, 75%, 0.07);
+  --vignette-strength: 0.6;
+
   // Complementary color
   --c-complementary-hsl: 43, 91%, 59%;
   --c-complementary: hsl(var(--c-complementary-hsl));
@@ -27,7 +55,6 @@
   --c-text-l: 95%;
   --c-text-hsl: var(--c-accent-h), var(--c-accent-s), var(--c-text-l);
   --c-text: hsl(var(--c-accent-h), var(--c-accent-s), var(--c-text-l));
-  --c-accent-text: hsl(var(--c-accent-h), var(--c-accent-s), 70%);
 
   // Background Color
   --c-ui-bg-l: 11;
