@@ -31,6 +31,15 @@
   <body>
     <div id="root"></div>
     <div id="modal"></div>
+    <script>
+      // Apply the saved theme before the app loads, so the page doesn't flash the wrong colours.
+      try {
+        const theme = JSON.parse(localStorage.getItem("settings") || "{}").state?.theme;
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {
+        // No saved settings yet: follow the device theme.
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

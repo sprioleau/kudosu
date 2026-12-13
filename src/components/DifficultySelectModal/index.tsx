@@ -41,14 +41,14 @@ export default function DifficultySelectModal() {
           {generatingDifficulty ? "Creating your puzzle…" : "Select difficulty"}
         </span>
       </header>
-      <fieldset className="difficulty-select__modes">
+      <fieldset className="difficulty-select__modes segmented">
         <legend className="visually-hidden">Game mode</legend>
         {GAME_MODES.map(({ value, label }) => (
           <button
             key={value}
             type="button"
             aria-pressed={mode === value}
-            className="difficulty-select__mode"
+            className="difficulty-select__mode segmented__option"
             onClick={() => setMode(value)}
             disabled={Boolean(generatingDifficulty)}
           >
@@ -65,7 +65,7 @@ export default function DifficultySelectModal() {
             >
               <button
                 type="button"
-                className="difficulty-select__button rounded-full"
+                className="difficulty-select__button secondary rounded-full"
                 onClick={() => handleDifficultySelect(difficulty)}
                 disabled={Boolean(generatingDifficulty)}
                 aria-busy={generatingDifficulty === difficulty}

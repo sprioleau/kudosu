@@ -10,7 +10,11 @@
 }
 
 .accent-complementary {
-  color: var(--c-complementary);
+  color: var(--c-complementary-text, var(--c-complementary));
+}
+
+.color-incorrect {
+  color: hsl(var(--c-incorrect-h), var(--c-accent-s), var(--c-accent-l));
 }
 
 .color-row {

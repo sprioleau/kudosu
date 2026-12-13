@@ -83,7 +83,7 @@ export default function Welcome() {
         )}
         <button
           type="button"
-          className="welcome__button ghost rounded-full"
+          className={`welcome__button rounded-full${shouldShowContinueButton ? " secondary" : ""}`}
           onClick={handleShowDifficultySelectModal}
         >
           New Game

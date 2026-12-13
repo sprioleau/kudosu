@@ -12,9 +12,14 @@
 
   &__content {
     position: absolute;
-    animation: pulse 2s ease-in-out alternate infinite;
-    background-color: var(--c-ui-bg);
-    transition: box-shadow 0.3s ease-in-out;
+    animation: modal-in 0.18s ease-out;
+    background-color: var(--c-modal-bg);
+    // A neutral elevation shadow with a hairline edge, instead of a purple glow.
+    border: 1px solid var(--c-modal-edge);
+    box-shadow:
+      0 1px 2px hsla(0, 0%, 0%, 0.12),
+      0 8px 24px hsla(0, 0%, 0%, var(--modal-shadow-strength)),
+      0 24px 48px hsla(0, 0%, 0%, calc(var(--modal-shadow-strength) * 0.6));
     padding: 1.5em;
     margin-bottom: 1em;
     border-radius: 0.5em;
@@ -38,16 +43,28 @@
   }
 }
 
-@keyframes pulse {
-  0% {
-    box-shadow:
-      0 0 0 1px var(--c-accent),
-      0 0 20px var(--c-accent);
+// Dark theme: shadows barely show on a dark page, so the pop-up is a lighter surface with a
+// faint light edge. The light theme values are set in _base.scss.
+:root {
+  --c-modal-bg: hsl(0, 0%, 15%);
+  --c-modal-edge: hsla(0, 0%, 100%, 0.08);
+  --modal-shadow-strength: 0.45;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
   }
 
-  100% {
-    box-shadow:
-      0 0 0 1px var(--c-accent),
-      0 0 5px var(--c-accent);
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal__content {
+    animation: none;
   }
 }

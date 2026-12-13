@@ -19,7 +19,7 @@ import {
 import { isMobileDevice, STORAGE_KEYS } from "@/constants";
 import useGameStore from "@/store";
 import { EAction } from "./components/ActionToolbar";
-import { useActionOnBlur } from "./hooks";
+import { useActionOnBlur, useApplyTheme } from "./hooks";
 
 dayjs.extend(advancedFormat);
 dayjs.extend(dayOfYear);
@@ -37,6 +37,8 @@ function App() {
   const board = useGameStore((s) => s.board);
   const isPaused = useGameStore((s) => s.isPaused);
   const selectAction = useGameStore((s) => s.selectAction);
+
+  useApplyTheme();
 
   useActionOnBlur({
     onBlur: () => {

@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { EAction } from "@/components/ActionToolbar";
 import useGameStore, { EDifficulty, EGameResult, HINTS_ALLOWED } from "@/store";
+import useSettingsStore from "@/store/settings";
 import { getFixturePuzzle } from "@/test/fixtures";
 import type { IPuzzleCell } from "@/utils/getBoard";
 
@@ -33,6 +34,7 @@ function enter(cell: IPuzzleCell, value: number) {
 
 describe("game store", () => {
   beforeEach(async () => {
+    useSettingsStore.getState().resetSettings();
     state().resetGame();
     await state().createBoard({ difficulty: EDifficulty.easy });
   });
@@ -43,6 +45,14 @@ describe("game store", () => {
     expect(state().selectedCell).toEqual(emptyCells()[0]);
     expect(state().mistakes).toEqual([0, 3]);
     expect(state().hintsRemaining).toBe(HINTS_ALLOWED);
+  });
+
+  it("keeps counting mistakes without ending the game when the mistake limit is off", () => {
+    useSettingsStore.getState().setSetting("mistakeLimit", false);
+    for (const cell of emptyCells().slice(0, 5)) enter(cell, wrongValue(cell));
+    expect(state().mistakes[0]).toBe(5);
+    expect(state().result).toBeUndefined();
+    expect(state().isPaused).toBe(false);
   });
 
   it("accepts a correct number without counting a mistake", () => {

@@ -15,26 +15,29 @@ export interface ICellCageOutline {
   cornerBottomRight: boolean;
 }
 
-/** Works out, for every cell (keyed 1 to 81 like the board), how to draw its part of a cage outline. */
-export default function getCageOutlines(cages: IKillerCage[] | undefined) {
+/**
+ * Works out, for every cell (keyed 1 to 81 like the board), how to draw its part of a cage outline.
+ * `size` is the grid's width; the game uses 9, the How to Play diagrams also draw smaller grids.
+ */
+export default function getCageOutlines(cages: IKillerCage[] | undefined, size = 9) {
   const outlines: Record<number, ICellCageOutline> = {};
   if (!cages) return outlines;
 
-  const cageOf = new Array<number>(81).fill(-1);
+  const cageOf = new Array<number>(size * size).fill(-1);
   cages.forEach((cage, id) => {
     for (const cell of cage.cells) cageOf[cell] = id;
   });
 
   const same = (cell: number, row: number, col: number) => {
-    if (row < 0 || row > 8 || col < 0 || col > 8) return false;
-    return cageOf[row * 9 + col] === cageOf[cell];
+    if (row < 0 || row >= size || col < 0 || col >= size) return false;
+    return cageOf[row * size + col] === cageOf[cell];
   };
 
   cages.forEach((cage) => {
     const topLeft = Math.min(...cage.cells);
     for (const cell of cage.cells) {
-      const row = Math.floor(cell / 9);
-      const col = cell % 9;
+      const row = Math.floor(cell / size);
+      const col = cell % size;
       const up = same(cell, row - 1, col);
       const down = same(cell, row + 1, col);
       const left = same(cell, row, col - 1);

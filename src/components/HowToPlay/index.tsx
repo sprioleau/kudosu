@@ -1,138 +1,77 @@
 import { useState } from "react";
-import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
+import { useNavigate } from "react-router";
 import BackButton from "../BackButton";
-import IconButton from "../IconButton";
 import Layout from "../Layout";
 import OptionsButton from "../OptionsButton";
-
-enum AdvanceDirection {
-  Forwards = 1,
-  Backwards = -1,
-}
-
-type TInstructionsPage = {
-  title: string;
-  content: React.ReactNode;
-  imageSrc?: string;
-};
-
-const pages: TInstructionsPage[] = [
-  {
-    title: "Understanding the board",
-    content: (
-      <ul>
-        <li>A Sudoku grid consists of 9x9 spaces.</li>
-        <li>You can use only numbers from 1 to 9.</li>
-      </ul>
-    ),
-  },
-  {
-    title: "Rules to solving a puzzle",
-    imageSrc: "/images/how-to-play/understanding-the-board.png",
-    content: (
-      <ul>
-        <li>
-          Each horizontal <b className="color-row">row</b> can only contain numbers from 1 to 9.
-        </li>
-        <li>
-          The same is true for each vertical <b className="color-column">column</b> and each 3x3{" "}
-          <b className="color-block">block</b>.
-        </li>
-        <li>
-          Each number in the 3×3 block, vertical column or horizontal row can be used only once.
-        </li>
-      </ul>
-    ),
-  },
-  {
-    title: "Winning the game",
-    content: (
-      <ul>
-        <li>The game is over when the whole Sudoku grid is correctly filled with numbers.</li>
-      </ul>
-    ),
-  },
-  {
-    title: "Notes",
-    imageSrc: "/images/how-to-play/notes.png",
-    content: (
-      <ul>
-        <li>
-          Turn on <b className="accent-complementary">Notes</b> mode to add and remove notes.
-        </li>
-      </ul>
-    ),
-  },
-  {
-    title: "Hints",
-    imageSrc: "/images/how-to-play/hints.png",
-    content: (
-      <ul>
-        <li>
-          If you get stuck, feel free to use a <b className="accent-complementary">Hint</b> to solve
-          a puzzle cell.
-        </li>
-      </ul>
-    ),
-  },
-];
+import { PAGES } from "./pages";
 
 export default function HowToPlay() {
-  const [currentPageIndex, setCurentPageIndex] = useState(0);
+  const navigate = useNavigate();
+  const [pageIndex, setPageIndex] = useState(0);
+  const page = PAGES[pageIndex];
+  const isFirst = pageIndex === 0;
+  const isLast = pageIndex === PAGES.length - 1;
 
-  const handleAdvance = (direction: AdvanceDirection) => {
-    setCurentPageIndex((i) => i + direction);
+  const handleNext = () => {
+    if (isLast) navigate("/");
+    else setPageIndex((i) => i + 1);
   };
 
   return (
     <Layout
       headerContent={{
         left: <BackButton />,
-        center: <h1>How to play</h1>,
+        center: <h1>How to Play</h1>,
         right: <OptionsButton />,
       }}
       parentClassName="how-to-play"
     >
-      <div
-        className="how-to-play__wrapper"
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "1rem",
-          width: "100%",
-        }}
+      <article
+        className="how-to-play__page"
+        aria-roledescription="slide"
+        aria-label={`${pageIndex + 1} of ${PAGES.length}: ${page.title}`}
       >
         <header className="how-to-play__header">
-          <h3 className="how-to-play__title">{pages[currentPageIndex].title}</h3>
+          <span className="how-to-play__section">{page.section}</span>
+          <h2 className="how-to-play__title">{page.title}</h2>
         </header>
-        <main className="how-to-play__main">
-          <img
-            className="how-to-play__image"
-            src={pages[currentPageIndex].imageSrc}
-            alt=""
-          />
-          <div className="how-to-play__content">{pages[currentPageIndex].content}</div>
-        </main>
-        <div
-          className="how-to-play__button-wrapper"
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-          }}
-        >
-          <IconButton
-            icon={<BsChevronLeft />}
-            onClick={() => handleAdvance(AdvanceDirection.Backwards)}
-            disabled={currentPageIndex === 0}
-          />
-          <IconButton
-            icon={<BsChevronRight />}
-            onClick={() => handleAdvance(AdvanceDirection.Forwards)}
-            disabled={currentPageIndex === pages.length - 1}
-          />
+        <div className="how-to-play__figure">{page.figure}</div>
+        <div className="how-to-play__content">{page.content}</div>
+      </article>
+      <nav
+        className="how-to-play__nav"
+        aria-label="How to Play pages"
+      >
+        <div className="how-to-play__dots">
+          {PAGES.map(({ title }, index) => (
+            <button
+              key={title}
+              type="button"
+              className="how-to-play__dot"
+              aria-label={`Page ${index + 1}: ${title}`}
+              aria-current={index === pageIndex ? "step" : undefined}
+              onClick={() => setPageIndex(index)}
+            />
+          ))}
         </div>
-      </div>
+        <div className="how-to-play__buttons">
+          <button
+            type="button"
+            className="how-to-play__button secondary rounded-full"
+            onClick={() => setPageIndex((i) => i - 1)}
+            disabled={isFirst}
+          >
+            Back
+          </button>
+          <button
+            type="button"
+            className="how-to-play__button rounded-full"
+            onClick={handleNext}
+          >
+            {isLast ? "Start playing" : "Next"}
+          </button>
+        </div>
+      </nav>
     </Layout>
   );
 }
