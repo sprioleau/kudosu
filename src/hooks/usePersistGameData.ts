@@ -10,6 +10,7 @@ export type TExsistingGameState = Pick<
   | "difficulty"
   | "mistakes"
   | "result"
+  | "completedAt"
   | "remainingNumberOptions"
   | "hintsRemaining"
   | "elapsedTimeSeconds"
@@ -27,6 +28,7 @@ export default function usePersistGameData() {
         difficulty,
         mistakes,
         result,
+        completedAt,
         remainingNumberOptions,
         hintsRemaining,
         elapsedTimeSeconds,
@@ -40,6 +42,7 @@ export default function usePersistGameData() {
           difficulty,
           mistakes,
           result,
+          completedAt,
           remainingNumberOptions,
           hintsRemaining,
           elapsedTimeSeconds,

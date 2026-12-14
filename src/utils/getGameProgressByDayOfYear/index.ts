@@ -1,8 +1,14 @@
+import dayjs from "dayjs";
 import localforage from "localforage";
 import { MINIMUM_PROGRESS_PERCENTAGE, SUDOKU_PUZZLE_SIZE } from "@/constants";
 import type { IInitialState } from "@/store";
 
-export type TProgressMap = Record<number, number>;
+/** Progress (0-100) keyed by `getDailyProgressKey`. */
+export type TProgressMap = Record<string, number>;
+
+export function getDailyProgressKey(year: number, dayOfYear: number) {
+  return `${year}-${dayOfYear}`;
+}
 
 export default async function getGameProgressByDayOfYear(callback: (data: TProgressMap) => void) {
   const gameProgressByDayOfYearMap: TProgressMap = {};
@@ -20,7 +26,12 @@ export default async function getGameProgressByDayOfYear(callback: (data: TProgr
         ? Math.max(percentComplete, MINIMUM_PROGRESS_PERCENTAGE)
         : 0;
 
-    gameProgressByDayOfYearMap[dailyChallengeData.dayOfYear] = progress;
+    // Saves from before years were tracked count as the current year's.
+    const key = getDailyProgressKey(
+      dailyChallengeData.year ?? dayjs().year(),
+      dailyChallengeData.dayOfYear,
+    );
+    gameProgressByDayOfYearMap[key] = Math.max(gameProgressByDayOfYearMap[key] ?? 0, progress);
   });
 
   return callback(gameProgressByDayOfYearMap);

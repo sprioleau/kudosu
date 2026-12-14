@@ -1,7 +1,7 @@
 import dayjs from "dayjs";
 import { useCallback } from "react";
 import { DailyChallengesDateButton } from "@/components";
-import type { TProgressMap } from "@/utils/getGameProgressByDayOfYear";
+import { getDailyProgressKey, type TProgressMap } from "@/utils/getGameProgressByDayOfYear";
 
 interface IProps {
   selectedDate: dayjs.Dayjs;
@@ -54,7 +54,9 @@ export default function DailyChallengesCalendar({
               selected={dayOfMonth === selectedDate.date()}
               disabled={getShouldDisableDateButton(dayOfMonth)}
               dayOfMonth={dayOfMonth}
-              progressPercentage={progressByDayOfYear?.[dayOfYear] ?? 0}
+              progressPercentage={
+                progressByDayOfYear?.[getDailyProgressKey(selectedDate.year(), dayOfYear)] ?? 0
+              }
               handleDateSelect={handleDateSelect}
             />
           );

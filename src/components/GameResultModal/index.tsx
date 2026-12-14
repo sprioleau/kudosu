@@ -11,6 +11,7 @@ export default function GameResultModal() {
 
   const { onStartDailyChallenge } = useDailyChallenge({
     dayOfYear: dailyChallengeData?.dayOfYear,
+    year: dailyChallengeData?.year,
     replace: true,
   });
 

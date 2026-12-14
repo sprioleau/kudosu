@@ -49,6 +49,18 @@ test.describe("navigation", () => {
     await expect(page.locator(".statistics__list")).toBeVisible();
   });
 
+  test("statistics scroll down to the time section, and Killer has no Daily tab", async ({
+    page,
+  }) => {
+    await page.goto("/statistics");
+    const averageTime = page.getByText("Average Time");
+    await averageTime.scrollIntoViewIfNeeded();
+    await expect(averageTime).toBeInViewport();
+    await expect(page.getByRole("button", { name: "Daily", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Killer", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Daily", exact: true })).toHaveCount(0);
+  });
+
   test("options menu links to settings, how to play and about", async ({ page }) => {
     await page.goto("/options");
     for (const [label, path] of [

@@ -15,8 +15,8 @@
   }
 
   &__stat {
-    --lightness: 87.5%;
-    background-color: hsla(0, 0%, var(--lightness), 0.05);
+    // A tint of the text colour, so cards show on both the dark and the light background.
+    background-color: hsla(var(--c-text-hsl), 0.06);
     border-radius: 0.5em;
     padding: 0.75em;
   }

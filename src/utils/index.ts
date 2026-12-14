@@ -6,7 +6,11 @@ export { default as getBoardRegion } from "./getBoardRegion";
 export { default as getCageOutlines } from "./getCageOutlines";
 export { default as getCellButtonClasses } from "./getCellButtonClasses";
 export { default as getGameProgressByDayOfYear } from "./getGameProgressByDayOfYear";
-export { default as getGamesPlayed } from "./getGamesPlayed";
+export {
+  computeGameStatistics,
+  getDailyChallengeDate,
+  loadSavedGames,
+} from "./getGameStatistics";
 export { default as getIsTruthyEqual } from "./getIsTruthyEqual";
 export { default as getMatchingCells } from "./getMatchingCells";
 export { default as getNumberOptions } from "./getNumberOptions";
