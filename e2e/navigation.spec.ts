@@ -49,11 +49,9 @@ test.describe("navigation", () => {
     await expect(page.locator(".statistics__list")).toBeVisible();
   });
 
-  test("statistics show the activity grid and scroll down to the difficulty table", async ({
-    page,
-  }) => {
+  test("statistics show streaks and scroll down to the difficulty table", async ({ page }) => {
     await page.goto("/statistics");
-    await expect(page.locator(".activity-grid__day[data-level]").first()).toBeVisible();
+    await expect(page.getByText("Day streak")).toBeVisible();
     const table = page.getByRole("table");
     await table.scrollIntoViewIfNeeded();
     await expect(table).toBeInViewport();

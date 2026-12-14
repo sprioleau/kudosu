@@ -4,26 +4,16 @@ import { FiAward } from "react-icons/fi";
 import { MdOutlineGridOn } from "react-icons/md";
 import { RiMedalLine, RiTimerFlashLine, RiTimerLine } from "react-icons/ri";
 import { TbAward, TbCrown } from "react-icons/tb";
-import {
-  ActivityGrid,
-  AnimatedNumber,
-  BackButton,
-  Layout,
-  StatisticsList,
-  WelcomeToolbar,
-} from "@/components";
+import { AnimatedNumber, BackButton, Layout, StatisticsList, WelcomeToolbar } from "@/components";
 import type { TGameMode } from "@/lib/puzzles";
 import {
   computeGameStatistics,
   formatTime,
   getActivityByDay,
-  getActivityWeeks,
   getDayStreaks,
   loadSavedGames,
 } from "@/utils";
 import type { TSavedGame, TStatisticsCategory } from "@/utils/getGameStatistics";
-
-const ACTIVITY_WEEKS = 16;
 
 const GAME_MODES: { value: TGameMode; label: string }[] = [
   { value: "classic", label: "Classic" },
@@ -71,7 +61,6 @@ export default function Statistics() {
 
   if (!games || !activity || !stats) return null;
 
-  const weeks = getActivityWeeks(activity, ACTIVITY_WEEKS);
   const streaks = getDayStreaks(activity);
   const breakdown = BREAKDOWN_ROWS.filter(
     ({ classicOnly }) => mode === "classic" || !classicOnly,
@@ -112,8 +101,6 @@ export default function Statistics() {
       parentClassName="statistics"
     >
       <div className="statistics__list">
-        <ActivityGrid weeks={weeks} />
-
         <ul className="statistics__summary">
           <li>
             <span className="statistics__summary-value">{count(streaks.currentStreak)}</span>

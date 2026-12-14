@@ -5,7 +5,6 @@ import { EDifficulty, EGameResult } from "@/store";
 import {
   computeGameStatistics,
   getActivityByDay,
-  getActivityWeeks,
   getDailyChallengeDate,
   getDayStreaks,
   type TSavedGame,
@@ -161,15 +160,6 @@ describe("activity", () => {
     expect(activity.get("2026-12-14")).toMatchObject({ finished: 2, wins: 1, dailySolved: false });
     expect(activity.get("2026-12-10")).toMatchObject({ finished: 1, wins: 1, dailySolved: true });
     expect(activity.size).toBe(2);
-  });
-
-  it("lays out whole weeks ending with the one that holds today", () => {
-    const weeks = getActivityWeeks(new Map(), 16, now);
-    expect(weeks).toHaveLength(16);
-    expect(weeks.every((week) => week.length === 7)).toBe(true);
-    const days = weeks.flat();
-    expect(days.filter((d) => !d.future).at(-1)?.date).toBe("2026-12-14");
-    expect(dayjs(days[0].date).day()).toBe(0);
   });
 
   it("counts day streaks and days played this month", () => {

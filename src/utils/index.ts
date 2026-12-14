@@ -9,7 +9,6 @@ export { default as getGameProgressByDayOfYear } from "./getGameProgressByDayOfY
 export {
   computeGameStatistics,
   getActivityByDay,
-  getActivityWeeks,
   getDailyChallengeDate,
   getDayStreaks,
   loadSavedGames,

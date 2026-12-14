@@ -1,6 +1,5 @@
 export { default as AboutGame } from "./AboutGame";
 export { default as ActionToolbar } from "./ActionToolbar";
-export { default as ActivityGrid } from "./ActivityGrid";
 export { default as AnimatedNumber } from "./AnimatedNumber";
 export { default as BackButton } from "./BackButton";
 export { default as Board } from "./Board";
