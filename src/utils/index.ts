@@ -8,7 +8,10 @@ export { default as getCellButtonClasses } from "./getCellButtonClasses";
 export { default as getGameProgressByDayOfYear } from "./getGameProgressByDayOfYear";
 export {
   computeGameStatistics,
+  getActivityByDay,
+  getActivityWeeks,
   getDailyChallengeDate,
+  getDayStreaks,
   loadSavedGames,
 } from "./getGameStatistics";
 export { default as getIsTruthyEqual } from "./getIsTruthyEqual";

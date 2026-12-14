@@ -1,0 +1,148 @@
+.activity-grid {
+  --cell: 1fr;
+  --gap: 3px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  font-size: 0.75em;
+  // Room for the selected day's outline at the edges.
+  padding: 3px;
+
+  &__months,
+  &__body {
+    display: grid;
+    grid-template-columns: 1.75em 1fr;
+    gap: var(--gap);
+  }
+
+  &__months {
+    grid-template-columns: 1.75em repeat(16, 1fr);
+
+    span {
+      white-space: nowrap;
+      opacity: 0.75;
+      overflow: visible;
+    }
+  }
+
+  &__day-labels {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    gap: var(--gap);
+    opacity: 0.75;
+    font-size: 0.85em;
+    align-items: center;
+  }
+
+  &__weeks {
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: var(--gap);
+  }
+
+  &__week {
+    display: grid;
+    grid-template-rows: repeat(7, 1fr);
+    gap: var(--gap);
+  }
+
+  &__day {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 3px;
+    background-color: hsla(var(--c-text-hsl), 0.08);
+    // Override the shared button styles: no pill, no lift, no outline ring on hover.
+    box-shadow: none;
+    cursor: pointer;
+    animation: activity-pop 0.35s ease-out both;
+
+    &[data-level="1"] {
+      background-color: hsla(var(--c-accent-hsl), 0.3);
+    }
+
+    &[data-level="2"] {
+      background-color: hsla(var(--c-accent-hsl), 0.5);
+    }
+
+    &[data-level="3"] {
+      background-color: hsla(var(--c-accent-hsl), 0.75);
+    }
+
+    &[data-level="4"] {
+      background-color: var(--c-accent);
+    }
+
+    // A gold dot marks a solved daily challenge.
+    &[data-daily]::after {
+      content: "";
+      position: absolute;
+      inset: 30%;
+      border-radius: 50%;
+      background-color: hsl(45, 100%, 60%);
+      box-shadow: 0 0 4px hsla(45, 100%, 60%, 0.8);
+    }
+
+    &[aria-pressed="true"] {
+      outline: 2px solid var(--c-text);
+      outline-offset: 1px;
+    }
+
+    &:not(.cell__button):hover,
+    &:not(.cell__button):focus-visible {
+      box-shadow: none;
+      outline: 2px solid var(--c-accent-text);
+      outline-offset: 1px;
+    }
+
+    &--future {
+      background-color: transparent;
+      animation: none;
+      cursor: default;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    margin-top: 0.25em;
+  }
+
+  &__caption {
+    font-size: 1.1em;
+    min-height: 1.3em;
+  }
+
+  &__legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    opacity: 0.8;
+    white-space: nowrap;
+
+    .activity-grid__day {
+      width: 0.9em;
+      cursor: default;
+      animation: none;
+    }
+  }
+}
+
+@keyframes activity-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .activity-grid__day {
+    animation: none;
+  }
+}

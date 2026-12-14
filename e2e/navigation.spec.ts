@@ -49,16 +49,17 @@ test.describe("navigation", () => {
     await expect(page.locator(".statistics__list")).toBeVisible();
   });
 
-  test("statistics scroll down to the time section, and Killer has no Daily tab", async ({
+  test("statistics show the activity grid and scroll down to the difficulty table", async ({
     page,
   }) => {
     await page.goto("/statistics");
-    const averageTime = page.getByText("Average Time");
-    await averageTime.scrollIntoViewIfNeeded();
-    await expect(averageTime).toBeInViewport();
-    await expect(page.getByRole("button", { name: "Daily", exact: true })).toBeVisible();
+    await expect(page.locator(".activity-grid__day[data-level]").first()).toBeVisible();
+    const table = page.getByRole("table");
+    await table.scrollIntoViewIfNeeded();
+    await expect(table).toBeInViewport();
+    await expect(page.getByRole("rowheader", { name: "Daily" })).toBeVisible();
     await page.getByRole("button", { name: "Killer", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Daily", exact: true })).toHaveCount(0);
+    await expect(page.getByRole("rowheader", { name: "Daily" })).toHaveCount(0);
   });
 
   test("options menu links to settings, how to play and about", async ({ page }) => {

@@ -2,7 +2,14 @@ import dayjs from "dayjs";
 import dayOfYear from "dayjs/plugin/dayOfYear";
 import { describe, expect, it } from "vitest";
 import { EDifficulty, EGameResult } from "@/store";
-import { computeGameStatistics, getDailyChallengeDate, type TSavedGame } from ".";
+import {
+  computeGameStatistics,
+  getActivityByDay,
+  getActivityWeeks,
+  getDailyChallengeDate,
+  getDayStreaks,
+  type TSavedGame,
+} from ".";
 
 dayjs.extend(dayOfYear);
 
@@ -134,5 +141,48 @@ describe("getDailyChallengeDate", () => {
       "2025-12-14",
     );
     expect(getDailyChallengeDate({ dayOfYear: 348 }, now).format("YYYY-MM-DD")).toBe("2026-12-14");
+  });
+});
+
+describe("activity", () => {
+  const finishedOn = (iso: string, result = EGameResult.Win, extra: Partial<TSavedGame> = {}) =>
+    game({ result, completedAt: iso, ...extra });
+
+  it("counts finished games and solved dailies per day, ignoring unfinished games", () => {
+    const activity = getActivityByDay(
+      [
+        finishedOn("2026-12-14T09:00:00"),
+        finishedOn("2026-12-14T10:00:00", EGameResult.Lose),
+        game({ elapsedTimeSeconds: 30 }),
+        daily("2026-12-10", EGameResult.Win),
+      ],
+      now,
+    );
+    expect(activity.get("2026-12-14")).toMatchObject({ finished: 2, wins: 1, dailySolved: false });
+    expect(activity.get("2026-12-10")).toMatchObject({ finished: 1, wins: 1, dailySolved: true });
+    expect(activity.size).toBe(2);
+  });
+
+  it("lays out whole weeks ending with the one that holds today", () => {
+    const weeks = getActivityWeeks(new Map(), 16, now);
+    expect(weeks).toHaveLength(16);
+    expect(weeks.every((week) => week.length === 7)).toBe(true);
+    const days = weeks.flat();
+    expect(days.filter((d) => !d.future).at(-1)?.date).toBe("2026-12-14");
+    expect(dayjs(days[0].date).day()).toBe(0);
+  });
+
+  it("counts day streaks and days played this month", () => {
+    const activity = getActivityByDay(
+      ["2026-11-29", "2026-11-30", "2026-12-01", "2026-12-12", "2026-12-13", "2026-12-14"].map(
+        (d) => finishedOn(`${d}T12:00:00`),
+      ),
+      now,
+    );
+    expect(getDayStreaks(activity, now)).toEqual({
+      currentStreak: 3,
+      bestStreak: 3,
+      daysPlayedThisMonth: 4,
+    });
   });
 });

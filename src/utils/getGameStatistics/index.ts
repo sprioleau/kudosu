@@ -147,3 +147,87 @@ export function computeGameStatistics(
     inProgress: matching.filter((g) => !g.result && (g.elapsedTimeSeconds ?? 0) > 0).length,
   };
 }
+
+export interface IActivityDay {
+  /** YYYY-MM-DD */
+  date: string;
+  finished: number;
+  wins: number;
+  dailySolved: boolean;
+  /** A slot after today, shown empty to keep the grid square. */
+  future?: boolean;
+}
+
+/** The day a game counts toward: when it finished, or for older dailies, the challenge's own date. */
+function getActivityDate(game: TSavedGame, now: dayjs.Dayjs) {
+  if (game.completedAt) return dayjs(game.completedAt).format("YYYY-MM-DD");
+  if (game.dailyChallengeData && game.result) {
+    return getDailyChallengeDate(game.dailyChallengeData, now).format("YYYY-MM-DD");
+  }
+  return undefined;
+}
+
+/** Finished games per day across every mode, for the activity grid. Keyed by YYYY-MM-DD. */
+export function getActivityByDay(games: TSavedGame[], now = dayjs()) {
+  const days = new Map<string, IActivityDay>();
+  for (const game of games) {
+    if (!game.result) continue;
+    const date = getActivityDate(game, now);
+    if (!date) continue;
+    const day = days.get(date) ?? { date, finished: 0, wins: 0, dailySolved: false };
+    day.finished++;
+    if (game.result === EGameResult.Win) {
+      day.wins++;
+      if (game.dailyChallengeData) day.dailySolved = true;
+    }
+    days.set(date, day);
+  }
+  return days;
+}
+
+/**
+ * The grid's weeks, oldest first: each week is Sunday to Saturday and the last one holds today.
+ * Days after today are marked `future`.
+ */
+export function getActivityWeeks(
+  activity: Map<string, IActivityDay>,
+  weeks: number,
+  now = dayjs(),
+) {
+  const today = now.startOf("day");
+  const start = today.startOf("week").subtract(weeks - 1, "week");
+  return Array.from({ length: weeks }, (_, w) =>
+    Array.from({ length: 7 }, (_, d) => {
+      const date = start.add(w * 7 + d, "day");
+      const key = date.format("YYYY-MM-DD");
+      if (date.isAfter(today))
+        return { date: key, finished: 0, wins: 0, dailySolved: false, future: true };
+      return activity.get(key) ?? { date: key, finished: 0, wins: 0, dailySolved: false };
+    }),
+  );
+}
+
+/** Consecutive days with at least one finished game; the current run may end today or yesterday. */
+export function getDayStreaks(activity: Map<string, IActivityDay>, now = dayjs()) {
+  const playedDays = [...activity.keys()].sort();
+  let bestStreak = 0;
+  let run = 0;
+  let previous: dayjs.Dayjs | undefined;
+  for (const day of playedDays) {
+    const date = dayjs(day);
+    run = previous && date.diff(previous, "day") === 1 ? run + 1 : 1;
+    bestStreak = Math.max(bestStreak, run);
+    previous = date;
+  }
+
+  let cursor = now.startOf("day");
+  if (!activity.has(cursor.format("YYYY-MM-DD"))) cursor = cursor.subtract(1, "day");
+  let currentStreak = 0;
+  while (activity.has(cursor.format("YYYY-MM-DD"))) {
+    currentStreak++;
+    cursor = cursor.subtract(1, "day");
+  }
+
+  const daysPlayedThisMonth = playedDays.filter((d) => dayjs(d).isSame(now, "month")).length;
+  return { currentStreak, bestStreak, daysPlayedThisMonth };
+}
