@@ -153,16 +153,17 @@
       font-weight: 500;
     }
 
+    // Deeper versions of the row, column and box colours, so white numbers on them pass 4.5:1.
     &[data-tone="row"] {
-      background-color: var(--c-row);
+      background-color: #d60084;
     }
 
     &[data-tone="column"] {
-      background-color: var(--c-column);
+      background-color: #14856b;
     }
 
     &[data-tone="box"] {
-      background-color: var(--c-block);
+      background-color: #7519e6;
     }
 
     &[data-tone="area"] {

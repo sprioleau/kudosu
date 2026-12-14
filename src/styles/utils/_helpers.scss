@@ -14,19 +14,19 @@
 }
 
 .color-incorrect {
-  color: hsl(var(--c-incorrect-h), var(--c-accent-s), var(--c-accent-l));
+  color: var(--c-incorrect-text, hsl(var(--c-incorrect-h), var(--c-accent-s), var(--c-accent-l)));
 }
 
 .color-row {
-  color: var(--c-row);
+  color: var(--c-row-text, var(--c-row));
 }
 
 .color-column {
-  color: var(--c-column);
+  color: var(--c-column-text, var(--c-column));
 }
 
 .color-block {
-  color: var(--c-block);
+  color: var(--c-block-text, var(--c-block));
 }
 
 .visually-hidden {

@@ -2,17 +2,29 @@ import { expect, test } from "@playwright/test";
 import { cellButton, firstEmptyCell, startNewGame, wrongValueFor } from "./helpers";
 
 test.describe("settings", () => {
-  test("the theme choice sets the page theme and survives a reload", async ({ page }) => {
+  test("dark is the default theme, and the choice survives a reload", async ({ page }) => {
     await page.goto("/options/settings");
     const html = page.locator("html");
-    await expect(html).not.toHaveAttribute("data-theme");
-    await page.getByText("Dark", { exact: true }).click();
-    await expect(html).toHaveAttribute("data-theme", "dark");
-    await page.reload();
     await expect(html).toHaveAttribute("data-theme", "dark");
     await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
+    await page.getByText("Light", { exact: true }).click();
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await page.reload();
+    await expect(html).toHaveAttribute("data-theme", "light");
+    await expect(page.getByRole("radio", { name: "Light" })).toBeChecked();
     await page.getByText("System", { exact: true }).click();
     await expect(html).not.toHaveAttribute("data-theme");
+  });
+
+  test("an old saved 'system' setting moves to the new dark default", async ({ page }) => {
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem("seeded")) return;
+      sessionStorage.setItem("seeded", "1");
+      localStorage.setItem("settings", JSON.stringify({ state: { theme: "system" }, version: 0 }));
+    });
+    await page.goto("/options/settings");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
   });
 
   test("hiding the timer leaves a pause button", async ({ page }) => {

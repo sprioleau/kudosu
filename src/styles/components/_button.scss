@@ -13,8 +13,9 @@ button,
     box-shadow 0.25s,
     transform 0.25s;
   user-select: none;
-  color: var(--c-text);
-  background-color: var(--c-accent);
+  // Primary: brand purple with white text (5.4:1, passes WCAG AA in both themes).
+  color: var(--c-on-primary);
+  background-color: var(--c-primary);
   border-radius: 0.5em;
   outline: none;
 
@@ -66,13 +67,12 @@ button,
 
   // For actions that delete data.
   &.danger {
-    --c-danger: hsl(var(--c-incorrect-h), 85%, 60%);
     background-color: transparent;
     border: 1.5px solid var(--c-danger);
     color: var(--c-danger);
 
     &.filled {
-      background-color: var(--c-danger);
+      background-color: var(--c-danger-fill);
       color: #fff;
     }
   }

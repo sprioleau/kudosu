@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36">
+  <!-- Game cursor: a large Figma-style arrow in the brand purple with a white outline and a soft shadow. Tip at (5, 4). -->
+  <defs>
+    <filter id="s" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <path filter="url(#s)" d="M5 4 L5 27.5 L11.6 21.4 L15.6 30.6 L20.2 28.6 L16.3 19.6 L25.2 19.4 Z" fill="#8f00ff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+</svg>

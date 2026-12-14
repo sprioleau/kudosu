@@ -33,11 +33,21 @@
     <div id="modal"></div>
     <script>
       // Apply the saved theme before the app loads, so the page doesn't flash the wrong colours.
+      // Desktop zoom for the game card, so it doesn't jump in size once the app loads.
+      // Keep in step with getDesktopScale in src/hooks/useDesktopScale.ts.
+      if (innerWidth >= 701) {
+        const zoom = Math.max(0.75, Math.min(((innerHeight - 64) * 0.7) / 732, (innerWidth - 64) / 412));
+        document.documentElement.style.setProperty("--app-zoom", zoom.toFixed(3));
+      }
+      // Dark is the default. "system" (only when chosen in Settings) follows the device.
+      document.documentElement.dataset.theme = "dark";
       try {
-        const theme = JSON.parse(localStorage.getItem("settings") || "{}").state?.theme;
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        const saved = JSON.parse(localStorage.getItem("settings") || "{}");
+        const theme = saved.version >= 1 ? saved.state?.theme : undefined;
+        if (theme === "light") document.documentElement.dataset.theme = "light";
+        if (theme === "system") delete document.documentElement.dataset.theme;
       } catch {
-        // No saved settings yet: follow the device theme.
+        // Unreadable settings: keep the dark default.
       }
     </script>
     <script type="module" src="/src/main.tsx"></script>

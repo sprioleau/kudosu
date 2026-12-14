@@ -8,9 +8,9 @@ import Layout from "../Layout";
 import Modal from "../Modal";
 
 const THEMES: { value: TTheme; label: string }[] = [
-  { value: "system", label: "System" },
-  { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
+  { value: "light", label: "Light" },
+  { value: "system", label: "System" },
 ];
 
 type TToggleKey = Exclude<keyof ISettings, "theme">;
