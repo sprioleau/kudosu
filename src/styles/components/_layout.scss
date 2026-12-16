@@ -2,12 +2,15 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-height: 0;
   width: 100%;
   padding: 0.25em;
 
   &__main {
     padding: 1.5em 0;
     flex: 1;
+    // Lets the main area shrink to the space left and scroll, rather than push the footer out.
+    min-height: 0;
     gap: 0.625em;
   }
 

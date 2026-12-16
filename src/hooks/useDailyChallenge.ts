@@ -5,10 +5,12 @@ import useGameStore from "@/store";
 export default function useDailyChallenge({
   date,
   dayOfYear,
+  year,
   replace = false,
 }: {
   date?: Dayjs;
   dayOfYear?: number;
+  year?: number;
   replace?: boolean;
 }) {
   const createBoardFromDayOfYear = useGameStore((s) => s.createBoardFromDayOfYear);
@@ -17,6 +19,7 @@ export default function useDailyChallenge({
   const onStartDailyChallenge = async () => {
     createBoardFromDayOfYear({
       dayOfYear: dayOfYear ?? (date ?? dayjs()).dayOfYear(),
+      year: year ?? (date ?? dayjs()).year(),
       onBoardCreated: () => navigate("/game", { replace }),
     });
   };

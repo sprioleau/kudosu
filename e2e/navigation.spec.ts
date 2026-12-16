@@ -49,6 +49,17 @@ test.describe("navigation", () => {
     await expect(page.locator(".statistics__list")).toBeVisible();
   });
 
+  test("statistics show streaks and scroll down to the difficulty table", async ({ page }) => {
+    await page.goto("/statistics");
+    await expect(page.getByText("Day streak")).toBeVisible();
+    const table = page.getByRole("table");
+    await table.scrollIntoViewIfNeeded();
+    await expect(table).toBeInViewport();
+    await expect(page.getByRole("rowheader", { name: "Daily" })).toBeVisible();
+    await page.getByRole("button", { name: "Killer", exact: true }).click();
+    await expect(page.getByRole("rowheader", { name: "Daily" })).toHaveCount(0);
+  });
+
   test("options menu links to settings, how to play and about", async ({ page }) => {
     await page.goto("/options");
     for (const [label, path] of [

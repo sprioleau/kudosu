@@ -4,10 +4,11 @@ import { RiArrowLeftLine, RiArrowRightLine } from "react-icons/ri";
 import { DailyChallengesCalendar, IconButton, Layout, WelcomeToolbar } from "@/components";
 import { useDailyChallenge } from "@/hooks";
 import { getGameProgressByDayOfYear } from "@/utils";
+import { getDailyProgressKey, type TProgressMap } from "@/utils/getGameProgressByDayOfYear";
 
 export default function DailyChallenges() {
   const [selectedDate, setSelectedDate] = useState(dayjs());
-  const [progressByDayOfYear, setProgressByDayIndex] = useState<Record<number, number>>();
+  const [progressByDayOfYear, setProgressByDayIndex] = useState<TProgressMap>();
   const { onStartDailyChallenge } = useDailyChallenge({ date: selectedDate });
 
   useEffect(() => {
@@ -29,7 +30,9 @@ export default function DailyChallenges() {
   const getButtonLabel = () => {
     let label = "Play";
     const formattedDate = selectedDate.format("MMMM Do");
-    const progressForSelectedDate = progressByDayOfYear?.[selectedDate.dayOfYear()] ?? 0;
+    const progressForSelectedDate =
+      progressByDayOfYear?.[getDailyProgressKey(selectedDate.year(), selectedDate.dayOfYear())] ??
+      0;
 
     if (progressForSelectedDate === 100) return `Solve ${formattedDate} again`;
     if (progressForSelectedDate > 0) label = "Continue";

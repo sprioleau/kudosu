@@ -153,7 +153,11 @@ describe("game store", () => {
 
   it("loads a daily challenge from the bundled puzzles", async () => {
     await state().createBoardFromDayOfYear({ dayOfYear: 1 });
-    expect(state().dailyChallengeData).toEqual({ dayOfYear: 1, hasSolved: false });
+    expect(state().dailyChallengeData).toEqual({
+      dayOfYear: 1,
+      year: new Date().getFullYear(),
+      hasSolved: false,
+    });
     expect(Object.keys(state().board ?? {})).toHaveLength(81);
   });
 

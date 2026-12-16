@@ -1,3 +1,4 @@
+import dayjs from "dayjs";
 import localforage from "localforage";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -33,8 +34,10 @@ export enum EGameResult {
 
 type TNumberTuple = [number, number];
 
-interface IDailyChallengeData {
+export interface IDailyChallengeData {
   dayOfYear: number;
+  /** Missing in dailies saved before years were tracked; treat as the current year. */
+  year?: number;
   hasSolved: boolean;
 }
 
@@ -50,6 +53,8 @@ export interface IInitialState {
   difficulty: EDifficulty;
   mistakes: TNumberTuple;
   result: EGameResult | undefined;
+  /** When the game was won or lost (ISO string). Missing in older saves. */
+  completedAt: string | undefined;
   remainingNumberOptions: TRemainingOptions | undefined;
   notesModeActive: boolean;
   hintsRemaining: number;
@@ -72,6 +77,8 @@ interface ICreateBoardOptions {
 
 interface ICreateBoardFromDayIndexOptions {
   dayOfYear: number;
+  /** Defaults to the current year. The same puzzle repeats each year, so progress is kept per year. */
+  year?: number;
   onBoardCreated?: () => void;
 }
 
@@ -103,6 +110,7 @@ const initialState: IInitialState = {
   difficulty: EDifficulty.easy,
   mistakes: [0, MISTAKES_ALLOWED],
   result: undefined,
+  completedAt: undefined,
   remainingNumberOptions: undefined,
   notesModeActive: false,
   hintsRemaining: HINTS_ALLOWED,
@@ -111,6 +119,11 @@ const initialState: IInitialState = {
   isPaused: false,
   lastSelectedCell: undefined,
 };
+
+/** Where a daily challenge is saved: one record per puzzle per year. */
+export function getDailyChallengeStorageKey(puzzleString: string, year: number) {
+  return `${puzzleString}:${year}`;
+}
 
 const useGameStore = create<IGlobalState>()(
   persist(
@@ -139,14 +152,33 @@ const useGameStore = create<IGlobalState>()(
         if (onBoardCreated) onBoardCreated();
       },
 
-      createBoardFromDayOfYear: async ({ dayOfYear, onBoardCreated }) => {
+      createBoardFromDayOfYear: async ({ dayOfYear, year = dayjs().year(), onBoardCreated }) => {
         const PUZZLE_START_INDEX = 1;
         const puzzleString: string = (puzzlesByDay as Record<string, string>)[String(dayOfYear)];
-        const existingGameState: TExsistingGameState | null =
-          await localforage.getItem(puzzleString);
+        const storageKey = getDailyChallengeStorageKey(puzzleString, year);
+        let existingBoardId = storageKey;
+        let existingGameState: TExsistingGameState | null = await localforage.getItem(storageKey);
+
+        // Dailies saved before years were tracked live under the bare puzzle key; they count as this year's.
+        if (!existingGameState && year === dayjs().year()) {
+          existingGameState = await localforage.getItem(puzzleString);
+          existingBoardId = puzzleString;
+        }
 
         if (existingGameState && !existingGameState.result) {
-          set({ ...existingGameState, mode: "classic", cages: undefined });
+          set({
+            ...initialState,
+            ...existingGameState,
+            boardId: existingBoardId,
+            mode: "classic",
+            cages: undefined,
+            dailyChallengeData: {
+              dayOfYear,
+              hasSolved: false,
+              ...existingGameState.dailyChallengeData,
+              year,
+            },
+          });
           if (onBoardCreated) return onBoardCreated();
           return;
         }
@@ -160,11 +192,12 @@ const useGameStore = create<IGlobalState>()(
         const solution = puzzleString.slice(SUDOKU_PUZZLE_SIZE ** 2 + PUZZLE_START_INDEX);
 
         const board = getBoard(puzzle, solution);
-        const boardId = getBoardId({ puzzle, solution, difficulty });
+        const boardId = storageKey;
         const firstEmptyCell = Object.values(board).find(({ isGiven }) => !isGiven);
 
         const dailyChallengeData = {
           dayOfYear,
+          year,
           hasSolved: false,
         };
 
@@ -247,6 +280,7 @@ const useGameStore = create<IGlobalState>()(
           }
 
           const gameIsWon = newResult === EGameResult.Win;
+          const completedAt = newResult && !s.result ? new Date().toISOString() : s.completedAt;
 
           const newPreviousMoves = newCell.isCorrect
             ? s.previousMoves.filter(({ key }) => key !== newCell?.key)
@@ -265,6 +299,7 @@ const useGameStore = create<IGlobalState>()(
             return {
               board: newBoard,
               result: newResult,
+              completedAt,
               mistakes: newMistakes,
               dailyChallengeData: newDailyChallengeData,
               remainingNumberOptions,
@@ -277,6 +312,7 @@ const useGameStore = create<IGlobalState>()(
           return {
             board: newBoard,
             result: newResult,
+            completedAt,
             mistakes: newMistakes,
             remainingNumberOptions,
             isPaused: newResult === EGameResult.Lose ? true : s.isPaused,

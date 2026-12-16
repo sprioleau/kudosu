@@ -51,6 +51,9 @@ li {
   max-width: 700px;
   max-height: 100%;
   aspect-ratio: 9 / 16;
+  // Without this, aspect-ratio lets tall content stretch the card past the screen, where it's
+  // clipped instead of scrolling (the Time stats were unreachable on phones).
+  min-height: 0;
   overscroll-behavior: none;
 }
 
